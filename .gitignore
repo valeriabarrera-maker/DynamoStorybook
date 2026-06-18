@@ -1,0 +1,8 @@
+.DS_Store
+*.log
+storybook-static/
+node_modules/
+# Secretos (solo si en el futuro agregas backend; nunca en el cliente)
+.env
+.env.*
+!.env.example

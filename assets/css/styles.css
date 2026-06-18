@@ -1,0 +1,1622 @@
+/* =========================================================
+   DYNAMO — Layout (sidebar + paginas) y componentes
+   Organizacion tipo Storybook / Atomic Design.
+   Todo consume las variables de assets/css/tokens.css
+   ========================================================= */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--dyn-font-body);
+  color: var(--dyn-text);
+  background-color: var(--dyn-bg-deep);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* ---- Accesibilidad: foco visible y consistente ---- */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+[tabindex]:focus-visible {
+  outline: none;
+  box-shadow: var(--dyn-focus-ring);
+  border-radius: var(--dyn-radius-xs);
+}
+
+/* ---- Skip link (salta al contenido) ---- */
+.dyn-skip {
+  position: absolute;
+  left: var(--dyn-space-3);
+  top: var(--dyn-space-3);
+  z-index: var(--dyn-z-toast);
+  transform: translateY(-200%);
+  background: var(--dyn-cyan);
+  color: var(--dyn-text-inverse);
+  font-family: var(--dyn-font-display);
+  text-transform: uppercase;
+  letter-spacing: var(--dyn-ls-wide);
+  font-size: var(--dyn-fs-xs);
+  padding: var(--dyn-space-2) var(--dyn-space-4);
+  text-decoration: none;
+  transition: transform var(--dyn-transition);
+}
+.dyn-skip:focus {
+  transform: translateY(0);
+}
+
+/* ---- Respeta reduccion de movimiento ---- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+/* =======================================================
+   Layout: barra lateral fija + contenido
+   ======================================================= */
+.dyn-app {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* ---- Sidebar (menu) ---- */
+.dyn-sidebar {
+  width: 264px;
+  flex-shrink: 0;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+  padding: var(--dyn-space-5) 0;
+  background: var(--dyn-surface);
+  border-right: var(--dyn-stroke-hair) solid var(--dyn-border);
+}
+.dyn-sidebar__brand {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  padding: 0 var(--dyn-space-5) var(--dyn-space-5);
+  border-bottom: var(--dyn-stroke-hair) solid var(--dyn-border);
+  margin-bottom: var(--dyn-space-4);
+}
+.dyn-sidebar__logo {
+  font-family: var(--dyn-font-logo);
+  color: var(--dyn-yellow);
+  font-size: var(--dyn-fs-xl);
+  margin: 0;
+  text-shadow: var(--dyn-glow-yellow);
+}
+.dyn-sidebar__logo-img {
+  display: block;
+  width: 140px;
+  height: auto;
+}
+.dyn-sidebar__tag {
+  font-family: var(--dyn-font-display);
+  color: var(--dyn-cyan);
+  letter-spacing: var(--dyn-ls-wide);
+  text-transform: uppercase;
+  font-size: var(--dyn-fs-2xs);
+  margin: var(--dyn-space-2) 0 0;
+}
+.dyn-nav__group {
+  font-family: var(--dyn-font-display);
+  text-transform: uppercase;
+  letter-spacing: var(--dyn-ls-wider);
+  font-size: var(--dyn-fs-xs);
+  color: var(--dyn-text-muted);
+  padding: var(--dyn-space-4) var(--dyn-space-5) var(--dyn-space-2);
+}
+.dyn-nav__link {
+  display: block;
+  padding: var(--dyn-space-2) var(--dyn-space-5);
+  color: var(--dyn-text);
+  text-decoration: none;
+  font-size: var(--dyn-fs-sm);
+  border-left: var(--dyn-stroke-bold) solid transparent;
+  transition: var(--dyn-transition-fast);
+}
+.dyn-nav__link:hover {
+  background: var(--dyn-surface-2);
+  color: var(--dyn-cyan);
+}
+.dyn-nav__link.is-active {
+  color: var(--dyn-cyan);
+  border-left-color: var(--dyn-cyan);
+  background: var(--dyn-surface-2);
+  box-shadow: inset 0 0 18px rgba(0, 227, 232, 0.12);
+}
+
+/* ---- Contenido ---- */
+.dyn-content {
+  flex: 1;
+  min-width: 0;
+  padding: var(--dyn-pad-section);
+  background-color: var(--dyn-bg-deep);
+  background-image:
+    linear-gradient(rgba(0, 60, 86, 0.22) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 60, 86, 0.22) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+.dyn-content__inner {
+  max-width: 980px;
+}
+
+/* ---- Encabezado de pagina (titulo + descripcion) ---- */
+.dyn-page-head {
+  margin-bottom: var(--dyn-space-7);
+  padding-bottom: var(--dyn-space-4);
+  border-bottom: var(--dyn-stroke-hair) solid var(--dyn-border);
+}
+.dyn-page-head__eyebrow {
+  font-family: var(--dyn-font-display);
+  text-transform: uppercase;
+  letter-spacing: var(--dyn-ls-wider);
+  color: var(--dyn-cyan);
+  font-size: var(--dyn-fs-xs);
+  margin: 0 0 var(--dyn-space-2);
+}
+.dyn-page-head__title {
+  font-family: var(--dyn-font-display);
+  font-size: var(--dyn-fs-2xl);
+  margin: 0;
+}
+.dyn-page-head__desc {
+  color: var(--dyn-text-muted);
+  font-size: var(--dyn-fs-md);
+  line-height: var(--dyn-lh-base);
+  margin: var(--dyn-space-3) 0 0;
+  max-width: 64ch;
+}
+
+/* ---- Bloques dentro de una pagina ---- */
+.dyn-block {
+  margin-bottom: var(--dyn-space-7);
+}
+.dyn-block__title {
+  font-family: var(--dyn-font-display);
+  text-transform: uppercase;
+  letter-spacing: var(--dyn-ls-wide);
+  color: var(--dyn-yellow);
+  font-size: var(--dyn-fs-lg);
+  border-left: var(--dyn-stroke-heavy) solid var(--dyn-yellow);
+  padding-left: var(--dyn-space-3);
+  margin: 0 0 var(--dyn-space-5);
+}
+.dyn-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--dyn-space-4);
+  align-items: flex-start;
+}
+
+/* =======================================================
+   Atoms — Colores
+   ======================================================= */
+.dyn-swatch {
+  width: 180px;
+  background: var(--dyn-surface);
+  border: var(--dyn-stroke-hair) solid var(--dyn-border);
+  border-radius: var(--dyn-radius-md);
+  overflow: hidden;
+}
+.dyn-swatch--lg {
+  width: 220px;
+}
+.dyn-swatch__color {
+  height: 90px;
+}
+.dyn-swatch--lg .dyn-swatch__color {
+  height: 130px;
+}
+.dyn-swatch__meta {
+  padding: var(--dyn-space-3) var(--dyn-space-4);
+}
+.dyn-swatch__name {
+  font-family: var(--dyn-font-display);
+  font-size: var(--dyn-fs-sm);
+}
+.dyn-swatch__info {
+  font-size: var(--dyn-fs-xs);
+  color: var(--dyn-text-muted);
+  margin-top: var(--dyn-space-2);
+  line-height: 1.7;
+}
+.dyn-swatch__hex {
+  color: var(--dyn-cyan);
+}
+.dyn-swatch__var {
+  opacity: 0.6;
+}
+
+/* =======================================================
+   Atoms — Tipografia
+   ======================================================= */
+.dyn-type {
+  border-bottom: var(--dyn-stroke-hair) solid var(--dyn-border);
+  padding: var(--dyn-space-5) 0;
+}
+.dyn-type__head {
+  display: flex;
+  gap: var(--dyn-space-3);
+  align-items: baseline;
+  margin-bottom: var(--dyn-space-3);
+}
+.dyn-type__role {
+  font-family: var(--dyn-font-display);
+  color: var(--dyn-cyan);
+  font-size: var(--dyn-fs-sm);
+  text-transform: uppercase;
+  letter-spacing: var(--dyn-ls-wide);
+}
+.dyn-type__desc {
+  color: var(--dyn-text-muted);
+  font-size: var(--dyn-fs-xs);
+}
+.dyn-type__sample {
+  font-size: var(--dyn-fs-2xl);
+  line-height: var(--dyn-lh-tight);
+}
+.dyn-type__glyphs {
+  color: var(--dyn-text-muted);
+  font-size: var(--dyn-fs-md);
+  margin-top: var(--dyn-space-2);
+}
+
+/* =======================================================
+   Atoms — Tokens (espaciado, radios, sombras, trazos)
+   ======================================================= */
+.dyn-token {
+  width: 180px;
+  background: var(--dyn-surface);
+  border: var(--dyn-stroke-hair) solid var(--dyn-border);
+  border-radius: var(--dyn-radius-md);
+  padding: var(--dyn-pad-base);
+}
+.dyn-token__demo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 96px;
+  margin-bottom: var(--dyn-space-3);
+}
+.dyn-token__name {
+  font-family: var(--dyn-font-display);
+  font-size: var(--dyn-fs-sm);
+}
+.dyn-token__var {
+  font-size: var(--dyn-fs-xs);
+  color: var(--dyn-text-muted);
+  opacity: 0.75;
+  margin-top: var(--dyn-space-1);
+}
+.dyn-scale__row {
+  display: flex;
+  align-items: center;
+  gap: var(--dyn-space-4);
+  margin-bottom: var(--dyn-space-2);
+}
+.dyn-scale__name {
+  width: 90px;
+  font-size: var(--dyn-fs-xs);
+  color: var(--dyn-text-muted);
+}
+.dyn-scale__bar {
+  height: 14px;
+  background: var(--dyn-cyan);
+  box-shadow: var(--dyn-glow-cyan);
+  border-radius: var(--dyn-radius-xs);
+}
+.dyn-scale__val {
+  font-size: var(--dyn-fs-xs);
+  color: var(--dyn-text);
+  opacity: 0.6;
+}
+
+/* =======================================================
+   Molecules — Botones
+   ======================================================= */
+.dyn-btn {
+  font-family: var(--dyn-font-display);
+  text-transform: uppercase;
+  letter-spacing: var(--dyn-ls-wide);
+  padding: var(--dyn-pad-snug);
+  font-size: var(--dyn-fs-sm);
+  border: var(--dyn-stroke) solid transparent;
+  clip-path: var(--dyn-clip-hud);
+  cursor: pointer;
+  transition: var(--dyn-transition);
+}
+
+/* --- Estados (interactivos + clases demo .is-*) --- */
+.dyn-btn:hover,
+.dyn-btn.is-hover {
+  filter: brightness(1.12);
+}
+.dyn-btn:active,
+.dyn-btn.is-active {
+  transform: translateY(1px);
+  filter: brightness(0.92);
+}
+.dyn-btn.is-focus {
+  box-shadow: var(--dyn-focus-ring);
+}
+.dyn-btn:disabled,
+.dyn-btn.is-disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+  filter: grayscale(0.4);
+  box-shadow: none;
+}
+
+/* --- Tamaños --- */
+.dyn-btn--sm {
+  padding: var(--dyn-pad-compact);
+  font-size: var(--dyn-fs-xs);
+}
+.dyn-btn--lg {
+  padding: var(--dyn-pad-wide);
+  font-size: var(--dyn-fs-md);
+}
+.dyn-btn--primary {
+  color: var(--dyn-text-inverse);
+  background: var(--dyn-cyan);
+  border-color: var(--dyn-cyan);
+  box-shadow: var(--dyn-glow-cyan);
+}
+.dyn-btn--accent {
+  color: var(--dyn-text-inverse);
+  background: var(--dyn-yellow);
+  border-color: var(--dyn-yellow);
+  box-shadow: var(--dyn-glow-yellow);
+}
+.dyn-btn--danger {
+  color: var(--dyn-text-inverse);
+  background: var(--dyn-red);
+  border-color: var(--dyn-red);
+  box-shadow: var(--dyn-glow-red);
+}
+.dyn-btn--ghost {
+  color: var(--dyn-cyan);
+  background-color: transparent;
+  border-color: var(--dyn-cyan);
+  box-shadow: var(--dyn-glow-cyan);
+  /* 4 líneas (top, right, bottom, left) que se dibujarán al hover */
+  background-repeat: no-repeat;
+  background-origin: border-box;
+  /* 4 líneas: top, right, bottom, left */
+  background-image: linear-gradient(#aefeff, #aefeff), linear-gradient(#aefeff, #aefeff),
+    linear-gradient(#aefeff, #aefeff), linear-gradient(#aefeff, #aefeff);
+  /* anclas: top→izq, right→arriba, bottom→der, left→abajo */
+  background-position: 0 0, 100% 0, 100% 100%, 0 100%;
+  background-size: 0 2px, 2px 0, 0 2px, 2px 0;
+}
+/* Trim path en hover: dos trazos a la vez —
+   arriba (izq→der) → lado derecho (↓), y abajo (der→izq) → lado izquierdo (↑). */
+.dyn-btn--ghost:hover {
+  border-color: transparent;
+  animation: dyn-trim 0.75s linear forwards;
+}
+@keyframes dyn-trim {
+  0% {
+    background-size: 0 2px, 2px 0, 0 2px, 2px 0;
+  }
+  50% {
+    background-size: 100% 2px, 2px 0, 100% 2px, 2px 0;
+  }
+  100% {
+    background-size: 100% 2px, 2px 100%, 100% 2px, 2px 100%;
+  }
+}
+
+/* =======================================================
+   Molecules — Tabs
+   ======================================================= */
+.dyn-tabs {
+  max-width: 640px;
+}
+.dyn-tabs__list {
+  display: flex;
+  gap: var(--dyn-space-1);
+  border-bottom: var(--dyn-stroke) solid var(--dyn-border);
+}
+.dyn-tab {
+  position: relative;
+  appearance: none;
+  background: transparent;
+  border: none;
+  font-family: var(--dyn-font-display);
+  text-transform: uppercase;
+  letter-spacing: var(--dyn-ls-wide);
+  font-size: var(--dyn-fs-sm);
+  color: var(--dyn-text-muted);
+  padding: var(--dyn-space-3) var(--dyn-space-4);
+  cursor: pointer;
+  transition: var(--dyn-transition-fast);
+}
+.dyn-tab::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: var(--dyn-stroke-bold);
+  background: transparent;
+}
+.dyn-tab:hover {
+  color: var(--dyn-text);
+}
+.dyn-tab[aria-selected="true"] {
+  color: var(--dyn-cyan);
+}
+.dyn-tab[aria-selected="true"]::after {
+  background: var(--dyn-cyan);
+  box-shadow: var(--dyn-glow-cyan);
+}
+.dyn-tab:disabled {
+  color: var(--dyn-border);
+  cursor: not-allowed;
+}
+.dyn-tabpanel {
+  padding: var(--dyn-pad-roomy) 0 0;
+  font-size: var(--dyn-fs-sm);
+  line-height: var(--dyn-lh-base);
+  color: var(--dyn-text-muted);
+}
+.dyn-tabpanel[hidden] {
+  display: none;
+}
+
+/* =======================================================
+   Molecules — Badge
+   ======================================================= */
+.dyn-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--dyn-space-2);
+  font-family: var(--dyn-font-display);
+  font-size: var(--dyn-fs-xs);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: var(--dyn-space-1) var(--dyn-space-3);
+  border: var(--dyn-stroke-hair) solid var(--dyn-cyan);
+  border-radius: var(--dyn-radius-sm);
+  color: var(--dyn-cyan);
+}
+.dyn-badge::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: var(--dyn-radius-circle);
+  background: currentColor;
+}
+.dyn-badge--yellow {
+  border-color: var(--dyn-yellow);
+  color: var(--dyn-yellow);
+}
+.dyn-badge--red {
+  border-color: var(--dyn-red);
+  color: var(--dyn-red);
+}
+/* Solidos: texto oscuro en todas las tonalidades para contraste AA */
+.dyn-badge--solid {
+  color: var(--dyn-text-inverse);
+  background: var(--dyn-cyan);
+}
+.dyn-badge--solid.dyn-badge--yellow {
+  background: var(--dyn-yellow);
+}
+.dyn-badge--solid.dyn-badge--red {
+  background: var(--dyn-red);
+  color: var(--dyn-text-inverse);
+}
+
+/* =======================================================
+   Molecules — Input
+   ======================================================= */
+.dyn-field {
+  display: inline-flex;
+  flex-direction: column;
+  gap: var(--dyn-space-2);
+  font-family: var(--dyn-font-display);
+  font-size: var(--dyn-fs-xs);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--dyn-cyan);
+}
+.dyn-field__input {
+  font-family: var(--dyn-font-body);
+  font-size: var(--dyn-fs-sm);
+  text-transform: none;
+  letter-spacing: normal;
+  color: var(--dyn-text);
+  background: var(--dyn-bg-deep);
+  border: var(--dyn-stroke-hair) solid var(--dyn-border);
+  border-left: var(--dyn-stroke) solid var(--dyn-cyan);
+  border-radius: var(--dyn-radius-sm);
+  box-shadow: var(--dyn-shadow-inset);
+  padding: var(--dyn-pad-snug);
+  min-width: 260px;
+  outline: none;
+}
+.dyn-field__input:focus {
+  border-color: var(--dyn-cyan);
+  box-shadow: var(--dyn-shadow-inset), var(--dyn-glow-cyan);
+}
+
+/* =======================================================
+   Organisms — Panel / Card HUD
+   ======================================================= */
+.dyn-panel {
+  position: relative;
+  min-width: 280px;
+  max-width: 340px;
+  background: linear-gradient(160deg, var(--dyn-surface), var(--dyn-bg));
+  border: var(--dyn-stroke-hair) solid var(--dyn-border);
+  border-top: var(--dyn-stroke) solid var(--dyn-cyan);
+  clip-path: var(--dyn-clip-hud);
+  padding: var(--dyn-pad-roomy);
+  box-shadow: var(--dyn-shadow-lg), var(--dyn-glow-cyan);
+}
+.dyn-panel--yellow {
+  border-top-color: var(--dyn-yellow);
+  box-shadow: var(--dyn-shadow-lg), var(--dyn-glow-yellow);
+}
+.dyn-panel--red {
+  border-top-color: var(--dyn-red);
+  box-shadow: var(--dyn-shadow-lg), var(--dyn-glow-red);
+}
+.dyn-panel__dot {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  width: 8px;
+  height: 8px;
+  background: var(--dyn-cyan);
+  box-shadow: var(--dyn-glow-cyan);
+}
+.dyn-panel--yellow .dyn-panel__dot {
+  background: var(--dyn-yellow);
+}
+.dyn-panel--red .dyn-panel__dot {
+  background: var(--dyn-red);
+}
+.dyn-panel__eyebrow {
+  font-family: var(--dyn-font-display);
+  font-size: var(--dyn-fs-xs);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--dyn-cyan);
+  margin-bottom: var(--dyn-space-2);
+}
+.dyn-panel--yellow .dyn-panel__eyebrow {
+  color: var(--dyn-yellow);
+}
+.dyn-panel--red .dyn-panel__eyebrow {
+  color: var(--dyn-red);
+}
+.dyn-panel__title {
+  font-family: var(--dyn-font-display);
+  font-size: var(--dyn-fs-lg);
+  margin: 0 0 var(--dyn-space-3);
+}
+.dyn-panel__body {
+  font-size: var(--dyn-fs-sm);
+  line-height: var(--dyn-lh-base);
+  color: var(--dyn-text-muted);
+}
+
+/* ---- Tabla de referencia (usada en paginas de tokens) ---- */
+.dyn-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--dyn-fs-sm);
+}
+.dyn-table th,
+.dyn-table td {
+  text-align: left;
+  padding: var(--dyn-space-3) var(--dyn-space-4);
+  border-bottom: var(--dyn-stroke-hair) solid var(--dyn-border);
+}
+.dyn-table th {
+  font-family: var(--dyn-font-display);
+  text-transform: uppercase;
+  letter-spacing: var(--dyn-ls-wide);
+  font-size: var(--dyn-fs-xs);
+  color: var(--dyn-cyan);
+}
+.dyn-table code {
+  font-family: var(--dyn-font-body);
+  color: var(--dyn-text-muted);
+}
+
+/* =======================================================
+   Atoms — Iconos HUD (SVG en linea)
+   ======================================================= */
+.dyn-ico {
+  width: 28px;
+  height: 28px;
+  display: inline-block;
+  vertical-align: middle;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.dyn-icon-cell {
+  width: 150px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--dyn-space-3);
+  padding: var(--dyn-pad-base);
+  background: var(--dyn-surface);
+  border: var(--dyn-stroke-hair) solid var(--dyn-border);
+  border-radius: var(--dyn-radius-md);
+  color: var(--dyn-cyan);
+}
+.dyn-icon-cell .dyn-ico {
+  width: 40px;
+  height: 40px;
+  filter: var(--dyn-glow-cyan-drop);
+}
+.dyn-icon-cell__name {
+  font-family: var(--dyn-font-display);
+  font-size: var(--dyn-fs-xs);
+  text-transform: uppercase;
+  letter-spacing: var(--dyn-ls-wide);
+  color: var(--dyn-text);
+}
+
+/* =======================================================
+   Manifiesto / textos largos del KV
+   ======================================================= */
+.dyn-manifesto {
+  position: relative;
+  max-width: 60ch;
+  font-size: var(--dyn-fs-md);
+  line-height: var(--dyn-lh-base);
+  color: var(--dyn-text);
+  padding: var(--dyn-pad-roomy);
+  background: linear-gradient(160deg, var(--dyn-surface), var(--dyn-bg));
+  border: var(--dyn-stroke-hair) solid var(--dyn-border);
+  border-left: var(--dyn-stroke-bold) solid var(--dyn-cyan);
+  clip-path: var(--dyn-clip-hud);
+  box-shadow: var(--dyn-shadow-lg);
+}
+.dyn-manifesto p {
+  margin: 0 0 var(--dyn-space-4);
+}
+.dyn-manifesto p:last-child {
+  margin-bottom: 0;
+}
+.dyn-manifesto strong {
+  color: var(--dyn-cyan);
+  font-weight: var(--dyn-fw-regular);
+}
+
+/* ---- Lista de pautas (accesibilidad) ---- */
+.dyn-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  max-width: 64ch;
+}
+.dyn-list li {
+  position: relative;
+  padding: var(--dyn-space-3) 0 var(--dyn-space-3) var(--dyn-space-6);
+  border-bottom: var(--dyn-stroke-hair) solid var(--dyn-border);
+  color: var(--dyn-text-muted);
+  line-height: var(--dyn-lh-base);
+}
+.dyn-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 22px;
+  width: 14px;
+  height: 14px;
+  border: var(--dyn-stroke) solid var(--dyn-cyan);
+  border-radius: var(--dyn-radius-xs);
+  box-shadow: var(--dyn-glow-cyan);
+}
+.dyn-list strong {
+  color: var(--dyn-text);
+  font-weight: var(--dyn-fw-regular);
+}
+
+/* ---- Muestra de contraste ---- */
+.dyn-contrast {
+  width: 220px;
+  border-radius: var(--dyn-radius-md);
+  overflow: hidden;
+  border: var(--dyn-stroke-hair) solid var(--dyn-border);
+}
+.dyn-contrast__demo {
+  padding: var(--dyn-space-5);
+  font-family: var(--dyn-font-display);
+  font-size: var(--dyn-fs-md);
+}
+.dyn-contrast__meta {
+  padding: var(--dyn-space-3) var(--dyn-space-4);
+  background: var(--dyn-surface);
+  font-size: var(--dyn-fs-xs);
+  color: var(--dyn-text-muted);
+}
+.dyn-contrast__ratio {
+  color: var(--dyn-cyan);
+  font-family: var(--dyn-font-display);
+}
+
+/* =======================================================
+   Components — Filtros (chips, select, search, check, switch)
+   ======================================================= */
+.dyn-chip {
+  font-family: var(--dyn-font-display);
+  text-transform: uppercase;
+  letter-spacing: var(--dyn-ls-wide);
+  font-size: var(--dyn-fs-xs);
+  color: var(--dyn-text-muted);
+  background: transparent;
+  border: var(--dyn-stroke-hair) solid var(--dyn-border);
+  border-radius: var(--dyn-radius-pill);
+  padding: var(--dyn-space-2) var(--dyn-space-4);
+  cursor: pointer;
+  transition: var(--dyn-transition-fast);
+}
+.dyn-chip:hover {
+  color: var(--dyn-text);
+  border-color: var(--dyn-cyan);
+}
+.dyn-chip[aria-pressed="true"] {
+  color: var(--dyn-text-inverse);
+  background: var(--dyn-cyan);
+  border-color: var(--dyn-cyan);
+  box-shadow: var(--dyn-glow-cyan);
+}
+
+.dyn-select {
+  font-family: var(--dyn-font-body);
+  font-size: var(--dyn-fs-sm);
+  color: var(--dyn-text);
+  background-color: var(--dyn-bg-deep);
+  /* chevron de marca (cian) en vez de la flecha nativa */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300e3e8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  background-size: 16px;
+  appearance: none;
+  -webkit-appearance: none;
+  border: var(--dyn-stroke-hair) solid var(--dyn-border);
+  border-left: var(--dyn-stroke) solid var(--dyn-cyan);
+  border-radius: var(--dyn-radius-sm);
+  box-shadow: var(--dyn-shadow-inset);
+  padding: var(--dyn-pad-snug);
+  padding-right: var(--dyn-space-7);
+  min-width: 220px;
+  cursor: pointer;
+}
+.dyn-select:focus-visible {
+  border-color: var(--dyn-cyan);
+  box-shadow: var(--dyn-shadow-inset), var(--dyn-focus-ring);
+}
+
+/* --- Estados de validación de campos --- */
+.dyn-field__input--error {
+  border-left-color: var(--dyn-red);
+  box-shadow: var(--dyn-shadow-inset), 0 0 0 1px var(--dyn-red);
+}
+.dyn-field__input--success {
+  border-left-color: var(--dyn-cyan);
+}
+.dyn-field__hint {
+  font-family: var(--dyn-font-body);
+  text-transform: none;
+  letter-spacing: normal;
+  font-size: var(--dyn-fs-xs);
+  color: var(--dyn-text-muted);
+}
+.dyn-field__hint--error {
+  color: var(--dyn-red);
+}
+.dyn-field__hint--success {
+  color: var(--dyn-cyan);
+}
+
+.dyn-search {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--dyn-space-2);
+  background: var(--dyn-bg-deep);
+  border: var(--dyn-stroke-hair) solid var(--dyn-border);
+  border-radius: var(--dyn-radius-sm);
+  padding: 0 var(--dyn-space-3);
+  color: var(--dyn-text-muted);
+}
+.dyn-search:focus-within {
+  border-color: var(--dyn-cyan);
+  box-shadow: var(--dyn-glow-cyan);
+}
+.dyn-search input {
+  font-family: var(--dyn-font-body);
+  font-size: var(--dyn-fs-sm);
+  color: var(--dyn-text);
+  background: transparent;
+  border: none;
+  outline: none;
+  padding: var(--dyn-space-3) 0;
+  min-width: 220px;
+}
+
+.dyn-check {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--dyn-space-2);
+  font-size: var(--dyn-fs-sm);
+  color: var(--dyn-text);
+  cursor: pointer;
+}
+.dyn-check input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--dyn-cyan);
+}
+
+.dyn-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--dyn-space-3);
+  font-size: var(--dyn-fs-sm);
+  color: var(--dyn-text);
+  cursor: pointer;
+}
+.dyn-switch input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+.dyn-switch__track {
+  position: relative;
+  width: 44px;
+  height: 22px;
+  border-radius: var(--dyn-radius-pill);
+  background: var(--dyn-surface-2);
+  border: var(--dyn-stroke-hair) solid var(--dyn-border);
+  transition: var(--dyn-transition);
+}
+.dyn-switch__track::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 16px;
+  height: 16px;
+  border-radius: var(--dyn-radius-circle);
+  background: var(--dyn-text-muted);
+  transition: var(--dyn-transition);
+}
+.dyn-switch input:checked + .dyn-switch__track {
+  background: var(--dyn-cyan);
+  border-color: var(--dyn-cyan);
+  box-shadow: var(--dyn-glow-cyan);
+}
+.dyn-switch input:checked + .dyn-switch__track::after {
+  transform: translateX(22px);
+  background: var(--dyn-text-inverse);
+}
+.dyn-switch input:focus-visible + .dyn-switch__track {
+  box-shadow: var(--dyn-focus-ring);
+}
+
+/* =======================================================
+   Components — Navegación (breadcrumb, paginación)
+   ======================================================= */
+.dyn-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: var(--dyn-space-2);
+  font-size: var(--dyn-fs-sm);
+  color: var(--dyn-text-muted);
+}
+.dyn-breadcrumb a {
+  color: var(--dyn-cyan);
+  text-decoration: none;
+}
+.dyn-breadcrumb a:hover {
+  text-decoration: underline;
+}
+.dyn-breadcrumb__sep {
+  color: var(--dyn-border);
+}
+.dyn-breadcrumb [aria-current="page"] {
+  color: var(--dyn-text);
+}
+
+.dyn-pagination {
+  display: flex;
+  gap: var(--dyn-space-1);
+  align-items: center;
+}
+.dyn-page-btn {
+  min-width: 36px;
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--dyn-font-display);
+  font-size: var(--dyn-fs-sm);
+  color: var(--dyn-text);
+  background: var(--dyn-surface);
+  border: var(--dyn-stroke-hair) solid var(--dyn-border);
+  border-radius: var(--dyn-radius-sm);
+  cursor: pointer;
+  transition: var(--dyn-transition-fast);
+}
+.dyn-page-btn:hover {
+  border-color: var(--dyn-cyan);
+  color: var(--dyn-cyan);
+}
+.dyn-page-btn[aria-current="page"] {
+  color: var(--dyn-text-inverse);
+  background: var(--dyn-cyan);
+  border-color: var(--dyn-cyan);
+  box-shadow: var(--dyn-glow-cyan);
+}
+.dyn-page-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* =======================================================
+   Components — Tablas (refuerzo)
+   ======================================================= */
+.dyn-table tbody tr:hover {
+  background: var(--dyn-surface);
+}
+.dyn-table .num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* =======================================================
+   Components — Progress (lineal, stepper, anillo, spinner)
+   ======================================================= */
+.dyn-progress {
+  width: 320px;
+  height: 10px;
+  background: var(--dyn-surface-2);
+  border: var(--dyn-stroke-hair) solid var(--dyn-border);
+  border-radius: var(--dyn-radius-pill);
+  overflow: hidden;
+}
+.dyn-progress__fill {
+  height: 100%;
+  background: var(--dyn-cyan);
+  box-shadow: var(--dyn-glow-cyan);
+  border-radius: var(--dyn-radius-pill);
+}
+.dyn-progress__fill--yellow {
+  background: var(--dyn-yellow);
+  box-shadow: var(--dyn-glow-yellow);
+}
+.dyn-progress__fill--red {
+  background: var(--dyn-red);
+  box-shadow: var(--dyn-glow-red);
+}
+
+.dyn-stepper {
+  display: flex;
+  align-items: center;
+  gap: var(--dyn-space-2);
+}
+.dyn-step {
+  display: flex;
+  align-items: center;
+  gap: var(--dyn-space-2);
+  color: var(--dyn-text-muted);
+  font-size: var(--dyn-fs-sm);
+}
+.dyn-step__dot {
+  width: 28px;
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--dyn-radius-circle);
+  border: var(--dyn-stroke) solid var(--dyn-border);
+  font-family: var(--dyn-font-display);
+  font-size: var(--dyn-fs-xs);
+}
+.dyn-step--done .dyn-step__dot,
+.dyn-step--active .dyn-step__dot {
+  border-color: var(--dyn-cyan);
+  color: var(--dyn-cyan);
+  box-shadow: var(--dyn-glow-cyan);
+}
+.dyn-step--done {
+  color: var(--dyn-text);
+}
+.dyn-step--active {
+  color: var(--dyn-cyan);
+}
+.dyn-step__line {
+  width: 40px;
+  height: var(--dyn-stroke);
+  background: var(--dyn-border);
+}
+.dyn-step--done + .dyn-step .dyn-step__line,
+.dyn-step__line--done {
+  background: var(--dyn-cyan);
+}
+
+.dyn-ring__track {
+  stroke: var(--dyn-surface-2);
+}
+.dyn-ring__value {
+  stroke: var(--dyn-cyan);
+  filter: var(--dyn-glow-cyan-drop);
+  transition: stroke-dashoffset var(--dyn-transition-slow);
+}
+.dyn-ring__label {
+  fill: var(--dyn-text);
+  font-family: var(--dyn-font-display);
+  font-size: var(--dyn-fs-sm);
+}
+
+.dyn-spinner {
+  width: 36px;
+  height: 36px;
+  border: var(--dyn-stroke-bold) solid var(--dyn-surface-2);
+  border-top-color: var(--dyn-cyan);
+  border-radius: var(--dyn-radius-circle);
+  animation: dyn-spin 0.8s linear infinite;
+}
+@keyframes dyn-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dyn-spinner {
+    animation: none;
+  }
+}
+
+/* =======================================================
+   Data Visualization — KPI, barras, leyenda
+   ======================================================= */
+.dyn-kpi {
+  width: 200px;
+  padding: var(--dyn-pad-roomy);
+  background: linear-gradient(160deg, var(--dyn-surface), var(--dyn-bg));
+  border: var(--dyn-stroke-hair) solid var(--dyn-border);
+  border-top: var(--dyn-stroke) solid var(--dyn-cyan);
+  border-radius: var(--dyn-radius-md);
+  box-shadow: var(--dyn-shadow-md);
+}
+.dyn-kpi__label {
+  font-family: var(--dyn-font-display);
+  text-transform: uppercase;
+  letter-spacing: var(--dyn-ls-wide);
+  font-size: var(--dyn-fs-xs);
+  color: var(--dyn-text-muted);
+}
+.dyn-kpi__value {
+  font-family: var(--dyn-font-display);
+  font-size: var(--dyn-fs-2xl);
+  color: var(--dyn-text);
+  margin: var(--dyn-space-2) 0;
+}
+.dyn-kpi__delta {
+  font-size: var(--dyn-fs-sm);
+}
+.dyn-kpi__delta--up {
+  color: var(--dyn-cyan);
+}
+.dyn-kpi__delta--down {
+  color: var(--dyn-red);
+}
+
+.dyn-chart {
+  padding: var(--dyn-pad-roomy);
+  background: var(--dyn-surface);
+  border: var(--dyn-stroke-hair) solid var(--dyn-border);
+  border-radius: var(--dyn-radius-md);
+}
+.dyn-chart__title {
+  font-family: var(--dyn-font-display);
+  text-transform: uppercase;
+  letter-spacing: var(--dyn-ls-wide);
+  font-size: var(--dyn-fs-xs);
+  color: var(--dyn-cyan);
+  margin: 0 0 var(--dyn-space-4);
+}
+
+/* Barras (CSS puro) */
+.dyn-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--dyn-space-3);
+  height: 180px;
+}
+.dyn-bar {
+  width: 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--dyn-space-2);
+  height: 100%;
+  justify-content: flex-end;
+  color: var(--dyn-text-muted);
+  font-size: var(--dyn-fs-xs);
+}
+.dyn-bar__fill {
+  width: 100%;
+  background: linear-gradient(var(--dyn-cyan), var(--dyn-cyan-700));
+  box-shadow: var(--dyn-glow-cyan);
+  border-radius: var(--dyn-radius-xs) var(--dyn-radius-xs) 0 0;
+}
+
+.dyn-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--dyn-space-4);
+  margin-top: var(--dyn-space-4);
+  font-size: var(--dyn-fs-xs);
+  color: var(--dyn-text-muted);
+}
+.dyn-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--dyn-space-2);
+}
+.dyn-legend i {
+  width: 12px;
+  height: 12px;
+  border-radius: var(--dyn-radius-xs);
+}
+
+/* =======================================================
+   Components — Alerts (feedback)
+   ======================================================= */
+.dyn-alert {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--dyn-space-3);
+  max-width: 560px;
+  padding: var(--dyn-pad-base);
+  background: var(--dyn-surface);
+  border: var(--dyn-stroke-hair) solid var(--dyn-border);
+  border-left: var(--dyn-stroke-heavy) solid var(--dyn-cyan);
+  border-radius: var(--dyn-radius-sm);
+}
+.dyn-alert + .dyn-alert {
+  margin-top: var(--dyn-space-3);
+}
+.dyn-alert__icon {
+  flex-shrink: 0;
+  color: var(--dyn-cyan);
+}
+.dyn-alert__title {
+  font-family: var(--dyn-font-display);
+  text-transform: uppercase;
+  letter-spacing: var(--dyn-ls-wide);
+  font-size: var(--dyn-fs-xs);
+  color: var(--dyn-text);
+  margin: 0 0 var(--dyn-space-1);
+}
+.dyn-alert__body {
+  font-size: var(--dyn-fs-sm);
+  line-height: var(--dyn-lh-base);
+  color: var(--dyn-text-muted);
+}
+.dyn-alert--warning {
+  border-left-color: var(--dyn-yellow);
+}
+.dyn-alert--warning .dyn-alert__icon {
+  color: var(--dyn-yellow);
+}
+.dyn-alert--error {
+  border-left-color: var(--dyn-red);
+}
+.dyn-alert--error .dyn-alert__icon {
+  color: var(--dyn-red);
+}
+
+/* =======================================================
+   Components — Tooltip (CSS, accesible con :focus-within)
+   ======================================================= */
+.dyn-tooltip {
+  position: relative;
+  display: inline-flex;
+}
+.dyn-tooltip__bubble {
+  position: absolute;
+  bottom: calc(100% + var(--dyn-space-2));
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font-family: var(--dyn-font-body);
+  font-size: var(--dyn-fs-xs);
+  color: var(--dyn-text);
+  background: var(--dyn-surface-2);
+  border: var(--dyn-stroke-hair) solid var(--dyn-cyan);
+  box-shadow: var(--dyn-glow-cyan);
+  border-radius: var(--dyn-radius-sm);
+  padding: var(--dyn-space-2) var(--dyn-space-3);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--dyn-transition-fast);
+}
+.dyn-tooltip:hover .dyn-tooltip__bubble,
+.dyn-tooltip:focus-within .dyn-tooltip__bubble {
+  opacity: 1;
+}
+
+/* =======================================================
+   Token Inspector — código CSS/React/HTML + specs
+   ======================================================= */
+[data-token] {
+  cursor: pointer;
+}
+[data-token]:hover {
+  outline: var(--dyn-stroke-hair) solid var(--dyn-cyan);
+  outline-offset: 2px;
+}
+
+.dyn-inspector-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  z-index: var(--dyn-z-modal);
+  display: flex;
+  justify-content: flex-end;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--dyn-transition);
+}
+.dyn-inspector-overlay.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+.dyn-inspector {
+  width: 480px;
+  max-width: 92vw;
+  height: 100%;
+  overflow-y: auto;
+  background: var(--dyn-surface);
+  border-left: var(--dyn-stroke) solid var(--dyn-cyan);
+  box-shadow: var(--dyn-shadow-xl);
+  padding: var(--dyn-pad-section);
+  transform: translateX(24px);
+  transition: transform var(--dyn-transition);
+}
+.is-open .dyn-inspector {
+  transform: none;
+}
+.dyn-inspector__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--dyn-space-4);
+  margin-bottom: var(--dyn-space-5);
+}
+.dyn-inspector__eyebrow {
+  font-family: var(--dyn-font-display);
+  text-transform: uppercase;
+  letter-spacing: var(--dyn-ls-wider);
+  font-size: var(--dyn-fs-xs);
+  color: var(--dyn-cyan);
+  margin: 0 0 var(--dyn-space-1);
+}
+.dyn-inspector__title {
+  font-family: var(--dyn-font-display);
+  font-size: var(--dyn-fs-xl);
+  margin: 0;
+}
+.dyn-inspector__close {
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  font-size: var(--dyn-fs-lg);
+  color: var(--dyn-text);
+  background: var(--dyn-bg-deep);
+  border: var(--dyn-stroke-hair) solid var(--dyn-border);
+  border-radius: var(--dyn-radius-sm);
+  cursor: pointer;
+}
+.dyn-inspector__close:hover {
+  border-color: var(--dyn-cyan);
+  color: var(--dyn-cyan);
+}
+.dyn-inspector__preview {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 120px;
+  margin-bottom: var(--dyn-space-5);
+  background: var(--dyn-bg-deep);
+  border: var(--dyn-stroke-hair) solid var(--dyn-border);
+  border-radius: var(--dyn-radius-md);
+}
+
+/* Tabs del inspector */
+.dyn-itabs {
+  display: flex;
+  gap: var(--dyn-space-1);
+  border-bottom: var(--dyn-stroke) solid var(--dyn-border);
+  margin-bottom: var(--dyn-space-4);
+  flex-wrap: wrap;
+}
+.dyn-itab {
+  appearance: none;
+  background: transparent;
+  border: none;
+  font-family: var(--dyn-font-display);
+  text-transform: uppercase;
+  letter-spacing: var(--dyn-ls-wide);
+  font-size: var(--dyn-fs-xs);
+  color: var(--dyn-text-muted);
+  padding: var(--dyn-space-3) var(--dyn-space-3);
+  cursor: pointer;
+}
+.dyn-itab[aria-selected="true"] {
+  color: var(--dyn-cyan);
+  box-shadow: inset 0 -3px 0 var(--dyn-cyan);
+}
+
+/* Bloque de código */
+.dyn-code {
+  background: var(--dyn-bg-deep);
+  border: var(--dyn-stroke-hair) solid var(--dyn-border);
+  border-radius: var(--dyn-radius-sm);
+  overflow: hidden;
+}
+.dyn-code__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--dyn-space-3);
+  padding: var(--dyn-space-2) var(--dyn-space-3);
+  background: var(--dyn-surface);
+  border-bottom: var(--dyn-stroke-hair) solid var(--dyn-border);
+}
+.dyn-code__lang {
+  font-family: var(--dyn-font-display);
+  text-transform: uppercase;
+  letter-spacing: var(--dyn-ls-wide);
+  font-size: var(--dyn-fs-2xs);
+  color: var(--dyn-cyan);
+}
+.dyn-code__copy {
+  flex-shrink: 0;
+  font-family: var(--dyn-font-display);
+  text-transform: uppercase;
+  letter-spacing: var(--dyn-ls-wide);
+  font-size: var(--dyn-fs-2xs);
+  color: var(--dyn-text);
+  background: var(--dyn-bg-deep);
+  border: var(--dyn-stroke-hair) solid var(--dyn-border);
+  border-radius: var(--dyn-radius-xs);
+  padding: var(--dyn-space-1) var(--dyn-space-3);
+  cursor: pointer;
+}
+.dyn-code__copy:hover {
+  border-color: var(--dyn-cyan);
+  color: var(--dyn-cyan);
+}
+.dyn-code__pre {
+  margin: 0;
+  padding: var(--dyn-space-4);
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--dyn-text);
+  white-space: pre;
+  overflow-x: auto;
+}
+.dyn-itabpanel[hidden] {
+  display: none;
+}
+
+/* Especificaciones (modo dev) */
+.dyn-specs {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--dyn-fs-sm);
+}
+.dyn-specs th,
+.dyn-specs td {
+  text-align: left;
+  padding: var(--dyn-space-3) var(--dyn-space-2);
+  border-bottom: var(--dyn-stroke-hair) solid var(--dyn-border);
+  vertical-align: top;
+}
+.dyn-specs th {
+  font-family: var(--dyn-font-display);
+  text-transform: uppercase;
+  letter-spacing: var(--dyn-ls-wide);
+  font-size: var(--dyn-fs-xs);
+  color: var(--dyn-text-muted);
+  width: 38%;
+  white-space: nowrap;
+}
+.dyn-specs td {
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  color: var(--dyn-text);
+}
+.dyn-specs__chip {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border-radius: var(--dyn-radius-xs);
+  vertical-align: middle;
+  margin-right: var(--dyn-space-2);
+  border: var(--dyn-stroke-hair) solid var(--dyn-border);
+}
+
+/* Handle de inspección para componentes */
+.dyn-cwrap {
+  position: relative;
+  display: inline-block;
+}
+.dyn-inspect-btn {
+  position: absolute;
+  top: -10px;
+  right: -10px;
+  z-index: var(--dyn-z-sticky);
+  width: 26px;
+  height: 26px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--dyn-fs-sm);
+  color: var(--dyn-text-inverse);
+  background: var(--dyn-cyan);
+  border: var(--dyn-stroke-hair) solid var(--dyn-bg-deep);
+  border-radius: var(--dyn-radius-circle);
+  box-shadow: var(--dyn-glow-cyan);
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity var(--dyn-transition-fast);
+}
+.dyn-cwrap:hover .dyn-inspect-btn,
+.dyn-inspect-btn:focus-visible {
+  opacity: 1;
+}
+
+/* Editor de contenido (probar textos) */
+.dyn-editor {
+  display: flex;
+  flex-direction: column;
+  gap: var(--dyn-space-4);
+}
+.dyn-editor__field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--dyn-space-2);
+}
+.dyn-editor__label {
+  font-family: var(--dyn-font-display);
+  text-transform: uppercase;
+  letter-spacing: var(--dyn-ls-wide);
+  font-size: var(--dyn-fs-2xs);
+  color: var(--dyn-cyan);
+}
+.dyn-editor__input {
+  font-family: var(--dyn-font-body);
+  font-size: var(--dyn-fs-sm);
+  color: var(--dyn-text);
+  background: var(--dyn-bg-deep);
+  border: var(--dyn-stroke-hair) solid var(--dyn-border);
+  border-left: var(--dyn-stroke) solid var(--dyn-cyan);
+  border-radius: var(--dyn-radius-sm);
+  padding: var(--dyn-space-2) var(--dyn-space-3);
+  outline: none;
+}
+.dyn-editor__input:focus {
+  border-color: var(--dyn-cyan);
+  box-shadow: var(--dyn-glow-cyan);
+}
+.dyn-editor__hint {
+  font-size: var(--dyn-fs-xs);
+  color: var(--dyn-text-muted);
+}
+
+/* Box model estilo DevTools (F12) */
+.dyn-boxmodel {
+  display: flex;
+  justify-content: center;
+  padding: var(--dyn-space-4) 0 var(--dyn-space-5);
+}
+.dyn-bm {
+  position: relative;
+  text-align: center;
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 11px;
+  color: var(--dyn-text-inverse);
+  padding: 22px 30px;
+}
+.dyn-bm__tag {
+  position: absolute;
+  top: 2px;
+  left: 6px;
+  font-size: 9px;
+  text-transform: lowercase;
+  letter-spacing: 0.04em;
+  color: rgba(0, 0, 0, 0.7);
+}
+.dyn-bm__t,
+.dyn-bm__r,
+.dyn-bm__b,
+.dyn-bm__l {
+  position: absolute;
+  font-size: 10px;
+  color: var(--dyn-text-inverse);
+}
+.dyn-bm__t { top: 4px; left: 50%; transform: translateX(-50%); }
+.dyn-bm__b { bottom: 4px; left: 50%; transform: translateX(-50%); }
+.dyn-bm__l { left: 5px; top: 50%; transform: translateY(-50%); }
+.dyn-bm__r { right: 5px; top: 50%; transform: translateY(-50%); }
+.dyn-bm--margin { background: #f6b26b; }
+.dyn-bm--border { background: #f7d28b; }
+.dyn-bm--padding { background: #b6d47b; }
+.dyn-bm--content {
+  background: #a3c2e8;
+  padding: 16px 22px;
+  font-weight: 700;
+  position: relative;
+}
+
+/* Secciones estilo Figma Dev Mode */
+.dyn-fig-section {
+  border: var(--dyn-stroke-hair) solid var(--dyn-border);
+  border-radius: var(--dyn-radius-sm);
+  margin-bottom: var(--dyn-space-3);
+  overflow: hidden;
+}
+.dyn-fig-section__title {
+  font-family: var(--dyn-font-display);
+  text-transform: uppercase;
+  letter-spacing: var(--dyn-ls-wide);
+  font-size: var(--dyn-fs-2xs);
+  color: var(--dyn-text-muted);
+  padding: var(--dyn-space-2) var(--dyn-space-3);
+  background: var(--dyn-bg-deep);
+  border-bottom: var(--dyn-stroke-hair) solid var(--dyn-border);
+}
+.dyn-fig-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--dyn-space-4);
+  padding: var(--dyn-space-2) var(--dyn-space-3);
+}
+.dyn-fig-row + .dyn-fig-row {
+  border-top: var(--dyn-stroke-hair) solid var(--dyn-line);
+}
+.dyn-fig-row__label {
+  font-family: var(--dyn-font-body);
+  font-size: var(--dyn-fs-sm);
+  color: var(--dyn-text-muted);
+}
+.dyn-fig-row__value {
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 13px;
+  color: var(--dyn-text);
+  text-align: right;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--dyn-space-2);
+}

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cards · Dynamo</title>
+    <link rel="stylesheet" href="../assets/css/fonts.css" />
+    <link rel="stylesheet" href="../assets/css/tokens.css" />
+    <link rel="stylesheet" href="../assets/css/styles.css" />
+  </head>
+  <body>
+    <div class="dyn-app">
+      <aside class="dyn-sidebar" data-nav></aside>
+      <main id="contenido" class="dyn-content" tabindex="-1">
+        <div class="dyn-content__inner">
+          <header class="dyn-page-head">
+            <p class="dyn-page-head__eyebrow">Components</p>
+            <h1 class="dyn-page-head__title">Cards</h1>
+            <p class="dyn-page-head__desc">
+              Paneles HUD con marco biselado, borde superior de acento, punto indicador y
+              glow. Disponibles en las tres tonalidades de marca.
+            </p>
+          </header>
+
+          <section class="dyn-block">
+            <h2 class="dyn-block__title">Card destacada · Personaje</h2>
+            <article class="dyn-panel" style="max-width:560px" data-component="Card destacada">
+              <span class="dyn-panel__dot"></span>
+              <div class="dyn-panel__eyebrow" style="display:flex;align-items:center;gap:8px">
+                <svg class="dyn-ico" viewBox="0 0 24 24" aria-hidden="true" style="width:18px;height:18px">
+                  <rect x="5" y="8" width="14" height="11" rx="2" /><path d="M12 8V4" /><circle cx="12" cy="3" r="1" /><circle cx="9.5" cy="13" r="1.2" /><circle cx="14.5" cy="13" r="1.2" /><path d="M9 17h6" />
+                </svg>
+                Personaje
+              </div>
+              <h3 class="dyn-panel__title">Robot — Características y facciones humanoides</h3>
+              <p class="dyn-panel__body" style="margin-bottom:12px">
+                Inspirado en la estética de la película “Yo, robot”. Su diseño transmite un aura
+                de inteligencia y sensibilidad, proyectando la idea de que la tecnología no es
+                distante ni fría, sino un aliado cercano y confiable.
+              </p>
+              <p class="dyn-panel__body">
+                Sus rasgos humanos evocan pensamiento, emoción y empatía, atributos clave para
+                invitar a cada persona a sentirse parte del proceso creativo.
+              </p>
+            </article>
+          </section>
+
+          <section class="dyn-block">
+            <h2 class="dyn-block__title">Paneles HUD</h2>
+            <div class="dyn-grid">
+              <article class="dyn-panel" data-component="Card · Cian">
+                <span class="dyn-panel__dot"></span>
+                <div class="dyn-panel__eyebrow">Innovación</div>
+                <h3 class="dyn-panel__title">Propuestas</h3>
+                <p class="dyn-panel__body">Cada idea transforma la compañía desde mejoras que optimizan procesos.</p>
+              </article>
+              <article class="dyn-panel dyn-panel--yellow" data-component="Card · Amarillo">
+                <span class="dyn-panel__dot"></span>
+                <div class="dyn-panel__eyebrow">Personaje</div>
+                <h3 class="dyn-panel__title">Robot</h3>
+                <p class="dyn-panel__body">Inteligencia y sensibilidad humanoide al servicio del proceso creativo.</p>
+              </article>
+              <article class="dyn-panel dyn-panel--red" data-component="Card · Rojo">
+                <span class="dyn-panel__dot"></span>
+                <div class="dyn-panel__eyebrow">Reglas</div>
+                <h3 class="dyn-panel__title">Primer paso</h3>
+                <p class="dyn-panel__body">Las reglas de juego te darán el primer paso hacia la innovación real.</p>
+              </article>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+    <script src="../assets/js/nav.js"></script>
+    <script src="../assets/js/inspector.js"></script>
+  </body>
+</html>

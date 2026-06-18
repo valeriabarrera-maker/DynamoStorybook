@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Progress · Dynamo</title>
+    <link rel="stylesheet" href="../assets/css/fonts.css" />
+    <link rel="stylesheet" href="../assets/css/tokens.css" />
+    <link rel="stylesheet" href="../assets/css/styles.css" />
+  </head>
+  <body>
+    <div class="dyn-app">
+      <aside class="dyn-sidebar" data-nav></aside>
+      <main id="contenido" class="dyn-content" tabindex="-1">
+        <div class="dyn-content__inner">
+          <header class="dyn-page-head">
+            <p class="dyn-page-head__eyebrow">Components</p>
+            <h1 class="dyn-page-head__title">Progress</h1>
+            <p class="dyn-page-head__desc">
+              Indicadores de progreso con glow neón. Las barras usan
+              <code>role="progressbar"</code> con valores ARIA; el spinner respeta
+              <code>prefers-reduced-motion</code>.
+            </p>
+          </header>
+
+          <section class="dyn-block">
+            <h2 class="dyn-block__title">Barras</h2>
+            <div style="display:flex;flex-direction:column;gap:var(--dyn-space-4)">
+              <div class="dyn-progress" role="progressbar" aria-valuenow="35" aria-valuemin="0" aria-valuemax="100" aria-label="Avance inicial" data-component="Progress bar">
+                <div class="dyn-progress__fill" style="width:35%"></div>
+              </div>
+              <div class="dyn-progress" role="progressbar" aria-valuenow="70" aria-valuemin="0" aria-valuemax="100" aria-label="Avance medio">
+                <div class="dyn-progress__fill dyn-progress__fill--yellow" style="width:70%"></div>
+              </div>
+              <div class="dyn-progress" role="progressbar" aria-valuenow="95" aria-valuemin="0" aria-valuemax="100" aria-label="Casi completo">
+                <div class="dyn-progress__fill dyn-progress__fill--red" style="width:95%"></div>
+              </div>
+            </div>
+          </section>
+
+          <section class="dyn-block">
+            <h2 class="dyn-block__title">Stepper</h2>
+            <div class="dyn-stepper" data-component="Stepper">
+              <div class="dyn-step dyn-step--done"><span class="dyn-step__dot">✓</span> Bienvenidos</div>
+              <span class="dyn-step__line dyn-step__line--done"></span>
+              <div class="dyn-step dyn-step--active"><span class="dyn-step__dot">2</span> Propuesta</div>
+              <span class="dyn-step__line"></span>
+              <div class="dyn-step"><span class="dyn-step__dot">3</span> Revisión</div>
+            </div>
+          </section>
+
+          <section class="dyn-block">
+            <h2 class="dyn-block__title">Anillo y carga</h2>
+            <div class="dyn-grid" style="align-items:center;gap:var(--dyn-space-7)">
+              <svg width="120" height="120" viewBox="0 0 120 120" role="img" aria-label="Progreso 68%">
+                <circle class="dyn-ring__track" cx="60" cy="60" r="50" fill="none" stroke-width="10" />
+                <circle class="dyn-ring__value" cx="60" cy="60" r="50" fill="none" stroke-width="10"
+                  stroke-linecap="round" stroke-dasharray="314" stroke-dashoffset="100"
+                  transform="rotate(-90 60 60)" />
+                <text class="dyn-ring__label" x="60" y="65" text-anchor="middle">68%</text>
+              </svg>
+              <div style="display:flex;align-items:center;gap:var(--dyn-space-3)">
+                <span class="dyn-spinner" role="status" aria-label="Cargando" data-component="Spinner"></span>
+                <span style="color:var(--dyn-text-muted);font-size:var(--dyn-fs-sm)">Procesando propuesta…</span>
+              </div>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+    <script src="../assets/js/nav.js"></script>
+    <script src="../assets/js/inspector.js"></script>
+  </body>
+</html>

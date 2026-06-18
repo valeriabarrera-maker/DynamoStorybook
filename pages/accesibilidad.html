@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Accessibility · Dynamo</title>
+    <link rel="stylesheet" href="../assets/css/fonts.css" />
+    <link rel="stylesheet" href="../assets/css/tokens.css" />
+    <link rel="stylesheet" href="../assets/css/styles.css" />
+  </head>
+  <body>
+    <div class="dyn-app">
+      <aside class="dyn-sidebar" data-nav></aside>
+      <main id="contenido" class="dyn-content" tabindex="-1">
+        <div class="dyn-content__inner">
+          <header class="dyn-page-head">
+            <p class="dyn-page-head__eyebrow">Pages</p>
+            <h1 class="dyn-page-head__title">Accessibility</h1>
+            <p class="dyn-page-head__desc">
+              El sistema parte de una base oscura con acentos neón de alto contraste. Estas
+              son las decisiones de accesibilidad, consistencia y UX que aplican a todos los
+              componentes.
+            </p>
+          </header>
+
+          <section class="dyn-block">
+            <h2 class="dyn-block__title">Contraste (WCAG sobre #00172A)</h2>
+            <div class="dyn-grid">
+              <div class="dyn-contrast">
+                <div class="dyn-contrast__demo" style="background:var(--dyn-bg-deep);color:var(--dyn-text)">Texto principal</div>
+                <div class="dyn-contrast__meta">#E8F4F8 · <span class="dyn-contrast__ratio">16:1</span> · AAA</div>
+              </div>
+              <div class="dyn-contrast">
+                <div class="dyn-contrast__demo" style="background:var(--dyn-bg-deep);color:var(--dyn-cyan)">Cian</div>
+                <div class="dyn-contrast__meta">#00E3E8 · <span class="dyn-contrast__ratio">11:1</span> · AAA</div>
+              </div>
+              <div class="dyn-contrast">
+                <div class="dyn-contrast__demo" style="background:var(--dyn-bg-deep);color:var(--dyn-yellow)">Amarillo</div>
+                <div class="dyn-contrast__meta">#F8F22B · <span class="dyn-contrast__ratio">15:1</span> · AAA</div>
+              </div>
+              <div class="dyn-contrast">
+                <div class="dyn-contrast__demo" style="background:var(--dyn-bg-deep);color:var(--dyn-text-muted)">Texto atenuado</div>
+                <div class="dyn-contrast__meta">#9FB4C2 · <span class="dyn-contrast__ratio">8.5:1</span> · AAA</div>
+              </div>
+              <div class="dyn-contrast">
+                <div class="dyn-contrast__demo" style="background:var(--dyn-bg-deep);color:var(--dyn-red)">Rojo</div>
+                <div class="dyn-contrast__meta">#F23D4C · <span class="dyn-contrast__ratio">4.9:1</span> · AA</div>
+              </div>
+              <div class="dyn-contrast">
+                <div class="dyn-contrast__demo" style="background:var(--dyn-cyan);color:var(--dyn-text-inverse)">Sólido</div>
+                <div class="dyn-contrast__meta">#00172A sobre cian · <span class="dyn-contrast__ratio">11:1</span> · AAA</div>
+              </div>
+            </div>
+          </section>
+
+          <section class="dyn-block">
+            <h2 class="dyn-block__title">Pautas aplicadas</h2>
+            <ul class="dyn-list">
+              <li><strong>Contraste AA/AAA.</strong> Todo el texto cumple ≥4.5:1; los botones y badges sólidos usan texto oscuro (#00172A) sobre las tonalidades brillantes.</li>
+              <li><strong>Foco visible.</strong> Enlaces, botones e inputs muestran un anillo de foco (<code>--dyn-focus-ring</code>) con <code>:focus-visible</code>, nunca se elimina el outline.</li>
+              <li><strong>Color nunca es el único indicador.</strong> Los estados (badges) combinan color + punto + texto; los iconos significativos llevan título.</li>
+              <li><strong>Movimiento reducido.</strong> <code>prefers-reduced-motion</code> desactiva transiciones y animaciones.</li>
+              <li><strong>Semántica y landmarks.</strong> <code>main</code>, <code>nav</code> etiquetada, encabezados jerárquicos (h1→h2) y <code>aria-current</code> en la página activa.</li>
+              <li><strong>Navegación por teclado.</strong> Skip-link “Saltar al contenido” como primer elemento enfocable; orden de tabulación natural.</li>
+              <li><strong>Iconos accesibles.</strong> Decorativos con <code>aria-hidden</code>; informativos con <code>role="img"</code> y <code>&lt;title&gt;</code>.</li>
+              <li><strong>Consistencia.</strong> Cada propiedad visual proviene de un token; ningún componente usa valores sueltos.</li>
+            </ul>
+          </section>
+
+          <section class="dyn-block">
+            <h2 class="dyn-block__title">Prueba de teclado</h2>
+            <p style="color:var(--dyn-text-muted);max-width:64ch;line-height:var(--dyn-lh-base)">
+              Pulsa <strong style="color:var(--dyn-text)">Tab</strong> desde el inicio de la página: aparece primero
+              el skip-link, luego la navegación lateral y por último el contenido. Cada elemento
+              interactivo muestra el anillo de foco cian.
+            </p>
+            <div class="dyn-grid" style="align-items:center;margin-top:var(--dyn-space-4)">
+              <button class="dyn-btn dyn-btn--primary">Botón</button>
+              <a class="dyn-btn dyn-btn--ghost" href="#contenido">Enlace</a>
+              <label class="dyn-field">Campo<input class="dyn-field__input" placeholder="Escribe aquí..." /></label>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+    <script src="../assets/js/nav.js"></script>
+  </body>
+</html>

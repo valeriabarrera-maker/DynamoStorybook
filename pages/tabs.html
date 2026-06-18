@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tabs · Dynamo</title>
+    <link rel="stylesheet" href="../assets/css/fonts.css" />
+    <link rel="stylesheet" href="../assets/css/tokens.css" />
+    <link rel="stylesheet" href="../assets/css/styles.css" />
+  </head>
+  <body>
+    <div class="dyn-app">
+      <aside class="dyn-sidebar" data-nav></aside>
+      <main id="contenido" class="dyn-content" tabindex="-1">
+        <div class="dyn-content__inner">
+          <header class="dyn-page-head">
+            <p class="dyn-page-head__eyebrow">Components</p>
+            <h1 class="dyn-page-head__title">Tabs</h1>
+            <p class="dyn-page-head__desc">
+              Pestañas con subrayado de acento cian y glow. Implementan el patrón
+              WAI-ARIA (<code>tablist</code> / <code>tab</code> / <code>tabpanel</code>):
+              se navegan con flechas ←/→, Home y End, y aplican roving tabindex.
+            </p>
+          </header>
+
+          <section class="dyn-block">
+            <h2 class="dyn-block__title">Por defecto</h2>
+            <div class="dyn-tabs" data-tabs data-component="Tabs">
+              <div class="dyn-tabs__list" role="tablist" aria-label="Fases de la campaña">
+                <button class="dyn-tab" role="tab" id="t1" aria-controls="p1" aria-selected="true">Innovación</button>
+                <button class="dyn-tab" role="tab" id="t2" aria-controls="p2" aria-selected="false">Mejora</button>
+                <button class="dyn-tab" role="tab" id="t3" aria-controls="p3" aria-selected="false">Personaje</button>
+              </div>
+              <div class="dyn-tabpanel" role="tabpanel" id="p1" aria-labelledby="t1">
+                Propuestas que transforman la compañía: desde mejoras que optimizan
+                procesos hasta innovaciones que rompen el molde.
+              </div>
+              <div class="dyn-tabpanel" role="tabpanel" id="p2" aria-labelledby="t2">
+                Mejoramiento continuo: cada idea suma al sistema y lo impulsa a buscar
+                aquello que lo haga trascender.
+              </div>
+              <div class="dyn-tabpanel" role="tabpanel" id="p3" aria-labelledby="t3">
+                El robot, inspirado en “Yo, robot”, transmite inteligencia y sensibilidad:
+                un aliado cercano dentro del proceso creativo.
+              </div>
+            </div>
+          </section>
+
+          <section class="dyn-block">
+            <h2 class="dyn-block__title">Con pestaña deshabilitada</h2>
+            <div class="dyn-tabs" data-tabs data-component="Tabs">
+              <div class="dyn-tabs__list" role="tablist" aria-label="Etapas del tablero">
+                <button class="dyn-tab" role="tab" id="s1" aria-controls="sp1" aria-selected="true">Bienvenidos</button>
+                <button class="dyn-tab" role="tab" id="s2" aria-controls="sp2" aria-selected="false">Reglas</button>
+                <button class="dyn-tab" role="tab" id="s3" aria-controls="sp3" aria-selected="false" disabled>Cierre</button>
+              </div>
+              <div class="dyn-tabpanel" role="tabpanel" id="sp1" aria-labelledby="s1">
+                Un robot ha despertado para impulsar la innovación real. Pero no puede
+                hacerlo solo: ha decidido caminar contigo.
+              </div>
+              <div class="dyn-tabpanel" role="tabpanel" id="sp2" aria-labelledby="s2">
+                El tablero está listo. Las reglas de juego te darán el primer paso.
+              </div>
+              <div class="dyn-tabpanel" role="tabpanel" id="sp3" aria-labelledby="s3">
+                Disponible al finalizar la campaña.
+              </div>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+    <script src="../assets/js/nav.js"></script>
+    <script src="../assets/js/inspector.js"></script>
+    <script src="../assets/js/tabs.js"></script>
+  </body>
+</html>

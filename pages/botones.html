@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Buttons · Dynamo</title>
+    <link rel="stylesheet" href="../assets/css/fonts.css" />
+    <link rel="stylesheet" href="../assets/css/tokens.css" />
+    <link rel="stylesheet" href="../assets/css/styles.css" />
+  </head>
+  <body>
+    <div class="dyn-app">
+      <aside class="dyn-sidebar" data-nav></aside>
+      <main id="contenido" class="dyn-content" tabindex="-1">
+        <div class="dyn-content__inner">
+          <header class="dyn-page-head">
+            <p class="dyn-page-head__eyebrow">Components</p>
+            <h1 class="dyn-page-head__title">Buttons</h1>
+            <p class="dyn-page-head__desc">
+              Botones con marco biselado HUD y glow neón. Cuatro variantes (primary,
+              accent, danger, ghost) y tres tamaños (sm, md, lg).
+            </p>
+          </header>
+
+          <section class="dyn-block">
+            <h2 class="dyn-block__title">Variantes</h2>
+            <div class="dyn-grid" style="align-items:center">
+              <button class="dyn-btn dyn-btn--primary" data-component="Button · Primary">Bienvenidos</button>
+              <button class="dyn-btn dyn-btn--accent" data-component="Button · Accent">Empezar</button>
+              <button class="dyn-btn dyn-btn--danger" data-component="Button · Danger">Reiniciar</button>
+              <button class="dyn-btn dyn-btn--ghost" data-component="Button · Ghost">Ver más</button>
+            </div>
+          </section>
+
+          <section class="dyn-block">
+            <h2 class="dyn-block__title">Tamaños</h2>
+            <div class="dyn-grid" style="align-items:center">
+              <button class="dyn-btn dyn-btn--primary dyn-btn--sm" data-component="Button · Small">Small · 12px</button>
+              <button class="dyn-btn dyn-btn--primary">Medium · 14px</button>
+              <button class="dyn-btn dyn-btn--primary dyn-btn--lg" data-component="Button · Large">Large · 16px</button>
+            </div>
+          </section>
+
+          <section class="dyn-block">
+            <h2 class="dyn-block__title">Estados</h2>
+            <table class="dyn-table">
+              <thead>
+                <tr><th>Estado</th><th>Primary</th><th>Accent</th><th>Danger</th><th>Ghost</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Default</td>
+                  <td><button class="dyn-btn dyn-btn--primary">Acción</button></td>
+                  <td><button class="dyn-btn dyn-btn--accent">Acción</button></td>
+                  <td><button class="dyn-btn dyn-btn--danger">Acción</button></td>
+                  <td><button class="dyn-btn dyn-btn--ghost">Acción</button></td>
+                </tr>
+                <tr>
+                  <td>Hover</td>
+                  <td><button class="dyn-btn dyn-btn--primary is-hover">Acción</button></td>
+                  <td><button class="dyn-btn dyn-btn--accent is-hover">Acción</button></td>
+                  <td><button class="dyn-btn dyn-btn--danger is-hover">Acción</button></td>
+                  <td><button class="dyn-btn dyn-btn--ghost is-hover">Acción</button></td>
+                </tr>
+                <tr>
+                  <td>Focus</td>
+                  <td><button class="dyn-btn dyn-btn--primary is-focus">Acción</button></td>
+                  <td><button class="dyn-btn dyn-btn--accent is-focus">Acción</button></td>
+                  <td><button class="dyn-btn dyn-btn--danger is-focus">Acción</button></td>
+                  <td><button class="dyn-btn dyn-btn--ghost is-focus">Acción</button></td>
+                </tr>
+                <tr>
+                  <td>Active</td>
+                  <td><button class="dyn-btn dyn-btn--primary is-active">Acción</button></td>
+                  <td><button class="dyn-btn dyn-btn--accent is-active">Acción</button></td>
+                  <td><button class="dyn-btn dyn-btn--danger is-active">Acción</button></td>
+                  <td><button class="dyn-btn dyn-btn--ghost is-active">Acción</button></td>
+                </tr>
+                <tr>
+                  <td>Disabled</td>
+                  <td><button class="dyn-btn dyn-btn--primary" disabled>Acción</button></td>
+                  <td><button class="dyn-btn dyn-btn--accent" disabled>Acción</button></td>
+                  <td><button class="dyn-btn dyn-btn--danger" disabled>Acción</button></td>
+                  <td><button class="dyn-btn dyn-btn--ghost" disabled>Acción</button></td>
+                </tr>
+              </tbody>
+            </table>
+            <p style="color:var(--dyn-text-muted);font-size:var(--dyn-fs-xs);margin-top:var(--dyn-space-4);max-width:64ch">
+              Los estados <em>hover</em>, <em>focus</em> y <em>active</em> son reales al
+              interactuar; aquí se muestran forzados con las clases demo
+              <code>.is-hover</code>, <code>.is-focus</code> y <code>.is-active</code>.
+            </p>
+          </section>
+        </div>
+      </main>
+    </div>
+    <script src="../assets/js/nav.js"></script>
+    <script src="../assets/js/inspector.js"></script>
+  </body>
+</html>

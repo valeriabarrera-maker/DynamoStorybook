@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Navigation · Dynamo</title>
+    <link rel="stylesheet" href="../assets/css/fonts.css" />
+    <link rel="stylesheet" href="../assets/css/tokens.css" />
+    <link rel="stylesheet" href="../assets/css/styles.css" />
+  </head>
+  <body>
+    <div class="dyn-app">
+      <aside class="dyn-sidebar" data-nav></aside>
+      <main id="contenido" class="dyn-content" tabindex="-1">
+        <div class="dyn-content__inner">
+          <header class="dyn-page-head">
+            <p class="dyn-page-head__eyebrow">Components</p>
+            <h1 class="dyn-page-head__title">Navigation</h1>
+            <p class="dyn-page-head__desc">
+              Patrones de navegación de la marca: barra lateral (la de este sistema),
+              breadcrumbs y paginación. Todos marcan la posición actual con
+              <code>aria-current</code>, no solo con color.
+            </p>
+          </header>
+
+          <section class="dyn-block">
+            <h2 class="dyn-block__title">Breadcrumbs</h2>
+            <nav class="dyn-breadcrumb" aria-label="Ruta de navegación" data-component="Breadcrumb">
+              <a href="colores.html">Inicio</a>
+              <span class="dyn-breadcrumb__sep" aria-hidden="true">/</span>
+              <a href="#">Componentes</a>
+              <span class="dyn-breadcrumb__sep" aria-hidden="true">/</span>
+              <span aria-current="page">Navigation</span>
+            </nav>
+          </section>
+
+          <section class="dyn-block">
+            <h2 class="dyn-block__title">Paginación</h2>
+            <nav class="dyn-pagination" aria-label="Paginación" data-component="Pagination">
+              <button class="dyn-page-btn" aria-label="Anterior" disabled>‹</button>
+              <button class="dyn-page-btn" aria-current="page">1</button>
+              <button class="dyn-page-btn">2</button>
+              <button class="dyn-page-btn">3</button>
+              <button class="dyn-page-btn">4</button>
+              <button class="dyn-page-btn" aria-label="Siguiente">›</button>
+            </nav>
+          </section>
+
+          <section class="dyn-block">
+            <h2 class="dyn-block__title">Barra lateral</h2>
+            <p style="color:var(--dyn-text-muted);max-width:64ch;line-height:var(--dyn-lh-base)">
+              La navegación principal es la barra lateral fija de la izquierda: agrupa el
+              sistema en <strong style="color:var(--dyn-text)">Foundation</strong>,
+              <strong style="color:var(--dyn-text)">Components</strong>,
+              <strong style="color:var(--dyn-text)">Data Visualization</strong> y
+              <strong style="color:var(--dyn-text)">Pages</strong>. El ítem activo se resalta
+              con borde de acento cian y <code>aria-current="page"</code>.
+            </p>
+          </section>
+        </div>
+      </main>
+    </div>
+    <script src="../assets/js/nav.js"></script>
+    <script src="../assets/js/inspector.js"></script>
+  </body>
+</html>

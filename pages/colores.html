@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Colors · Dynamo</title>
+    <link rel="stylesheet" href="../assets/css/fonts.css" />
+    <link rel="stylesheet" href="../assets/css/tokens.css" />
+    <link rel="stylesheet" href="../assets/css/styles.css" />
+  </head>
+  <body>
+    <div class="dyn-app">
+      <aside class="dyn-sidebar" data-nav></aside>
+      <main id="contenido" class="dyn-content" tabindex="-1">
+        <div class="dyn-content__inner">
+          <header class="dyn-page-head">
+            <p class="dyn-page-head__eyebrow">Foundation</p>
+            <h1 class="dyn-page-head__title">Colors</h1>
+            <p class="dyn-page-head__desc">
+              Paleta oficial del Key Visual con sus valores HEX, RGB y CMYK, más las
+              variaciones de tono y los neutros de superficie navy. Cada color expone su
+              variable CSS (<code>--dyn-*</code>).
+            </p>
+          </header>
+
+          <section class="dyn-block">
+            <h2 class="dyn-block__title">Paleta de marca</h2>
+            <div class="dyn-grid">
+              <div class="dyn-swatch dyn-swatch--lg">
+                <div class="dyn-swatch__color" style="background:var(--dyn-yellow)"></div>
+                <div class="dyn-swatch__meta">
+                  <div class="dyn-swatch__name">Amarillo</div>
+                  <div class="dyn-swatch__info">
+                    <div class="dyn-swatch__hex">#F8F22B</div>
+                    <div>RGB 248, 242, 43</div>
+                    <div>CMYK 0, 2, 83, 3</div>
+                    <div class="dyn-swatch__var">--dyn-yellow</div>
+                  </div>
+                </div>
+              </div>
+              <div class="dyn-swatch dyn-swatch--lg">
+                <div class="dyn-swatch__color" style="background:var(--dyn-red)"></div>
+                <div class="dyn-swatch__meta">
+                  <div class="dyn-swatch__name">Rojo</div>
+                  <div class="dyn-swatch__info">
+                    <div class="dyn-swatch__hex">#F23D4C</div>
+                    <div>RGB 242, 61, 76</div>
+                    <div>CMYK 0, 75, 69, 5</div>
+                    <div class="dyn-swatch__var">--dyn-red</div>
+                  </div>
+                </div>
+              </div>
+              <div class="dyn-swatch dyn-swatch--lg">
+                <div class="dyn-swatch__color" style="background:var(--dyn-cyan)"></div>
+                <div class="dyn-swatch__meta">
+                  <div class="dyn-swatch__name">Cian</div>
+                  <div class="dyn-swatch__info">
+                    <div class="dyn-swatch__hex">#00E3E8</div>
+                    <div>RGB 0, 227, 232</div>
+                    <div>CMYK 100, 2, 0, 9</div>
+                    <div class="dyn-swatch__var">--dyn-cyan</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="dyn-block">
+            <h2 class="dyn-block__title">Variaciones de tono</h2>
+            <p style="color:var(--dyn-text-muted);font-size:var(--dyn-fs-sm);margin:0 0 var(--dyn-space-5);max-width:64ch">
+              Tints y shades de cada color de marca: el amarillo aclara, el rojo y el cian
+              oscurecen. Tomados de la paleta oficial del Key Visual.
+            </p>
+
+            <h3 class="dyn-type__role" style="display:block;margin-bottom:var(--dyn-space-3)">Amarillo</h3>
+            <div class="dyn-grid">
+              <div class="dyn-swatch">
+                <div class="dyn-swatch__color" style="background:var(--dyn-yellow)"></div>
+                <div class="dyn-swatch__meta"><div class="dyn-swatch__name">Amarillo base</div><div class="dyn-swatch__info"><div class="dyn-swatch__hex">#F8F22B</div><div class="dyn-swatch__var">--dyn-yellow</div></div></div>
+              </div>
+              <div class="dyn-swatch">
+                <div class="dyn-swatch__color" style="background:var(--dyn-yellow-400)"></div>
+                <div class="dyn-swatch__meta"><div class="dyn-swatch__name">Amarillo 400</div><div class="dyn-swatch__info"><div class="dyn-swatch__hex">#F9F200</div><div class="dyn-swatch__var">--dyn-yellow-400</div></div></div>
+              </div>
+              <div class="dyn-swatch">
+                <div class="dyn-swatch__color" style="background:var(--dyn-yellow-200)"></div>
+                <div class="dyn-swatch__meta"><div class="dyn-swatch__name">Amarillo 200</div><div class="dyn-swatch__info"><div class="dyn-swatch__hex">#F9F256</div><div class="dyn-swatch__var">--dyn-yellow-200</div></div></div>
+              </div>
+              <div class="dyn-swatch">
+                <div class="dyn-swatch__color" style="background:var(--dyn-yellow-100)"></div>
+                <div class="dyn-swatch__meta"><div class="dyn-swatch__name">Amarillo 100</div><div class="dyn-swatch__info"><div class="dyn-swatch__hex">#F9F29C</div><div class="dyn-swatch__var">--dyn-yellow-100</div></div></div>
+              </div>
+            </div>
+
+            <h3 class="dyn-type__role" style="display:block;margin:var(--dyn-space-5) 0 var(--dyn-space-3)">Rojo</h3>
+            <div class="dyn-grid">
+              <div class="dyn-swatch">
+                <div class="dyn-swatch__color" style="background:var(--dyn-red)"></div>
+                <div class="dyn-swatch__meta"><div class="dyn-swatch__name">Rojo base</div><div class="dyn-swatch__info"><div class="dyn-swatch__hex">#F23D4C</div><div class="dyn-swatch__var">--dyn-red</div></div></div>
+              </div>
+              <div class="dyn-swatch">
+                <div class="dyn-swatch__color" style="background:var(--dyn-red-400)"></div>
+                <div class="dyn-swatch__meta"><div class="dyn-swatch__name">Rojo 400</div><div class="dyn-swatch__info"><div class="dyn-swatch__hex">#FF1C44</div><div class="dyn-swatch__var">--dyn-red-400</div></div></div>
+              </div>
+              <div class="dyn-swatch">
+                <div class="dyn-swatch__color" style="background:var(--dyn-red-600)"></div>
+                <div class="dyn-swatch__meta"><div class="dyn-swatch__name">Rojo 600</div><div class="dyn-swatch__info"><div class="dyn-swatch__hex">#B60020</div><div class="dyn-swatch__var">--dyn-red-600</div></div></div>
+              </div>
+              <div class="dyn-swatch">
+                <div class="dyn-swatch__color" style="background:var(--dyn-red-800)"></div>
+                <div class="dyn-swatch__meta"><div class="dyn-swatch__name">Rojo 800</div><div class="dyn-swatch__info"><div class="dyn-swatch__hex">#620004</div><div class="dyn-swatch__var">--dyn-red-800</div></div></div>
+              </div>
+            </div>
+
+            <h3 class="dyn-type__role" style="display:block;margin:var(--dyn-space-5) 0 var(--dyn-space-3)">Cian</h3>
+            <div class="dyn-grid">
+              <div class="dyn-swatch">
+                <div class="dyn-swatch__color" style="background:var(--dyn-cyan)"></div>
+                <div class="dyn-swatch__meta"><div class="dyn-swatch__name">Cian base</div><div class="dyn-swatch__info"><div class="dyn-swatch__hex">#00E3E8</div><div class="dyn-swatch__var">--dyn-cyan</div></div></div>
+              </div>
+              <div class="dyn-swatch">
+                <div class="dyn-swatch__color" style="background:var(--dyn-cyan-400)"></div>
+                <div class="dyn-swatch__meta"><div class="dyn-swatch__name">Cian 400</div><div class="dyn-swatch__info"><div class="dyn-swatch__hex">#00E7EA</div><div class="dyn-swatch__var">--dyn-cyan-400</div></div></div>
+              </div>
+              <div class="dyn-swatch">
+                <div class="dyn-swatch__color" style="background:var(--dyn-cyan-500)"></div>
+                <div class="dyn-swatch__meta"><div class="dyn-swatch__name">Cian 500</div><div class="dyn-swatch__info"><div class="dyn-swatch__hex">#00BEC7</div><div class="dyn-swatch__var">--dyn-cyan-500</div></div></div>
+              </div>
+              <div class="dyn-swatch">
+                <div class="dyn-swatch__color" style="background:var(--dyn-cyan-700)"></div>
+                <div class="dyn-swatch__meta"><div class="dyn-swatch__name">Cian 700</div><div class="dyn-swatch__info"><div class="dyn-swatch__hex">#0096A5</div><div class="dyn-swatch__var">--dyn-cyan-700</div></div></div>
+              </div>
+            </div>
+          </section>
+
+          <section class="dyn-block">
+            <h2 class="dyn-block__title">Neutros y superficies</h2>
+            <p style="color:var(--dyn-text-muted);font-size:var(--dyn-fs-sm);margin:0 0 var(--dyn-space-5);max-width:64ch">
+              Tres niveles de navy oficial para fondo, paneles y bordes, más los colores de texto.
+            </p>
+            <div class="dyn-grid">
+              <div class="dyn-swatch">
+                <div class="dyn-swatch__color" style="background:var(--dyn-bg-deep)"></div>
+                <div class="dyn-swatch__meta"><div class="dyn-swatch__name">BG deep</div><div class="dyn-swatch__info"><div class="dyn-swatch__hex">#00172A</div><div class="dyn-swatch__var">--dyn-bg-deep</div></div></div>
+              </div>
+              <div class="dyn-swatch">
+                <div class="dyn-swatch__color" style="background:var(--dyn-surface)"></div>
+                <div class="dyn-swatch__meta"><div class="dyn-swatch__name">Surface</div><div class="dyn-swatch__info"><div class="dyn-swatch__hex">#002031</div><div class="dyn-swatch__var">--dyn-surface · --dyn-bg</div></div></div>
+              </div>
+              <div class="dyn-swatch">
+                <div class="dyn-swatch__color" style="background:var(--dyn-surface-2)"></div>
+                <div class="dyn-swatch__meta"><div class="dyn-swatch__name">Elevado / Border</div><div class="dyn-swatch__info"><div class="dyn-swatch__hex">#003C56</div><div class="dyn-swatch__var">--dyn-surface-2 · --dyn-border</div></div></div>
+              </div>
+              <div class="dyn-swatch">
+                <div class="dyn-swatch__color" style="background:var(--dyn-text)"></div>
+                <div class="dyn-swatch__meta"><div class="dyn-swatch__name">Text</div><div class="dyn-swatch__info"><div class="dyn-swatch__hex">#E8F4F8</div><div class="dyn-swatch__var">--dyn-text</div></div></div>
+              </div>
+              <div class="dyn-swatch">
+                <div class="dyn-swatch__color" style="background:var(--dyn-text-muted)"></div>
+                <div class="dyn-swatch__meta"><div class="dyn-swatch__name">Text muted</div><div class="dyn-swatch__info"><div class="dyn-swatch__hex">#9FB4C2</div><div class="dyn-swatch__var">--dyn-text-muted</div></div></div>
+              </div>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+    <script src="../assets/js/nav.js"></script>
+    <script src="../assets/js/inspector.js"></script>
+  </body>
+</html>

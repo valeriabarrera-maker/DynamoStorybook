@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tables · Dynamo</title>
+    <link rel="stylesheet" href="../assets/css/fonts.css" />
+    <link rel="stylesheet" href="../assets/css/tokens.css" />
+    <link rel="stylesheet" href="../assets/css/styles.css" />
+  </head>
+  <body>
+    <div class="dyn-app">
+      <aside class="dyn-sidebar" data-nav></aside>
+      <main id="contenido" class="dyn-content" tabindex="-1">
+        <div class="dyn-content__inner">
+          <header class="dyn-page-head">
+            <p class="dyn-page-head__eyebrow">Components</p>
+            <h1 class="dyn-page-head__title">Tables</h1>
+            <p class="dyn-page-head__desc">
+              Tablas de datos con cabecera en display, divisores sutiles, realce de fila al
+              pasar el cursor y números alineados a la derecha (<code>tabular-nums</code>).
+              Los estados se comunican con badges (color + texto).
+            </p>
+          </header>
+
+          <section class="dyn-block">
+            <h2 class="dyn-block__title">Tablero de propuestas</h2>
+            <table class="dyn-table" data-component="Table">
+              <caption class="dyn-type__desc" style="text-align:left;padding-bottom:12px">
+                Propuestas de la campaña Sistema de Innovación y Mejora
+              </caption>
+              <thead>
+                <tr>
+                  <th scope="col">Propuesta</th>
+                  <th scope="col">Categoría</th>
+                  <th scope="col">Estado</th>
+                  <th scope="col" class="num">Impacto</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Automatizar reporte mensual</td>
+                  <td>Mejora de proceso</td>
+                  <td><span class="dyn-badge">En curso</span></td>
+                  <td class="num">82</td>
+                </tr>
+                <tr>
+                  <td>Asistente de ideación con IA</td>
+                  <td>Innovación</td>
+                  <td><span class="dyn-badge dyn-badge--yellow">Pendiente</span></td>
+                  <td class="num">— </td>
+                </tr>
+                <tr>
+                  <td>Rediseño del onboarding</td>
+                  <td>Mejora de proceso</td>
+                  <td><span class="dyn-badge dyn-badge--solid">Aprobada</span></td>
+                  <td class="num">95</td>
+                </tr>
+                <tr>
+                  <td>Integración legacy obsoleta</td>
+                  <td>Innovación</td>
+                  <td><span class="dyn-badge dyn-badge--red">Rechazada</span></td>
+                  <td class="num">31</td>
+                </tr>
+              </tbody>
+            </table>
+          </section>
+        </div>
+      </main>
+    </div>
+    <script src="../assets/js/nav.js"></script>
+    <script src="../assets/js/inspector.js"></script>
+  </body>
+</html>

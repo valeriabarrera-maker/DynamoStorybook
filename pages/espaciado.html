@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Spacing, Radius &amp; Shadows · Dynamo</title>
+    <link rel="stylesheet" href="../assets/css/fonts.css" />
+    <link rel="stylesheet" href="../assets/css/tokens.css" />
+    <link rel="stylesheet" href="../assets/css/styles.css" />
+  </head>
+  <body>
+    <div class="dyn-app">
+      <aside class="dyn-sidebar" data-nav></aside>
+      <main id="contenido" class="dyn-content" tabindex="-1">
+        <div class="dyn-content__inner">
+          <header class="dyn-page-head">
+            <p class="dyn-page-head__eyebrow">Foundation</p>
+            <h1 class="dyn-page-head__title">Spacing, Radius &amp; Shadows</h1>
+            <p class="dyn-page-head__desc">
+              Tokens base del sistema sobre una grilla de 4px: trazos, radios (incluido el
+              bisel HUD), escala de espaciado, paddings semánticos y sombras/glows.
+            </p>
+          </header>
+
+          <section class="dyn-block">
+            <h2 class="dyn-block__title">Trazos</h2>
+            <div class="dyn-grid">
+              <div class="dyn-token"><div class="dyn-token__demo"><div style="width:120px;border-top:var(--dyn-stroke-hair) solid var(--dyn-cyan)"></div></div><div class="dyn-token__name">Hair · 1px</div><div class="dyn-token__var">--dyn-stroke-hair</div></div>
+              <div class="dyn-token"><div class="dyn-token__demo"><div style="width:120px;border-top:var(--dyn-stroke) solid var(--dyn-cyan);box-shadow:var(--dyn-glow-cyan)"></div></div><div class="dyn-token__name">Base · 2px</div><div class="dyn-token__var">--dyn-stroke</div></div>
+              <div class="dyn-token"><div class="dyn-token__demo"><div style="width:120px;border-top:var(--dyn-stroke-bold) solid var(--dyn-cyan);box-shadow:var(--dyn-glow-cyan)"></div></div><div class="dyn-token__name">Bold · 3px</div><div class="dyn-token__var">--dyn-stroke-bold</div></div>
+              <div class="dyn-token"><div class="dyn-token__demo"><div style="width:120px;border-top:var(--dyn-stroke-heavy) solid var(--dyn-cyan);box-shadow:var(--dyn-glow-cyan)"></div></div><div class="dyn-token__name">Heavy · 4px</div><div class="dyn-token__var">--dyn-stroke-heavy</div></div>
+            </div>
+          </section>
+
+          <section class="dyn-block">
+            <h2 class="dyn-block__title">Radios</h2>
+            <div class="dyn-grid">
+              <div class="dyn-token"><div class="dyn-token__demo"><div style="width:80px;height:64px;background:var(--dyn-surface-2);border:var(--dyn-stroke) solid var(--dyn-cyan);border-radius:var(--dyn-radius-xs)"></div></div><div class="dyn-token__name">XS · 2px</div><div class="dyn-token__var">--dyn-radius-xs</div></div>
+              <div class="dyn-token"><div class="dyn-token__demo"><div style="width:80px;height:64px;background:var(--dyn-surface-2);border:var(--dyn-stroke) solid var(--dyn-cyan);border-radius:var(--dyn-radius-sm)"></div></div><div class="dyn-token__name">SM · 4px</div><div class="dyn-token__var">--dyn-radius-sm</div></div>
+              <div class="dyn-token"><div class="dyn-token__demo"><div style="width:80px;height:64px;background:var(--dyn-surface-2);border:var(--dyn-stroke) solid var(--dyn-cyan);border-radius:var(--dyn-radius-md)"></div></div><div class="dyn-token__name">MD · 8px</div><div class="dyn-token__var">--dyn-radius-md</div></div>
+              <div class="dyn-token"><div class="dyn-token__demo"><div style="width:80px;height:64px;background:var(--dyn-surface-2);border:var(--dyn-stroke) solid var(--dyn-cyan);border-radius:var(--dyn-radius-lg)"></div></div><div class="dyn-token__name">LG · 14px</div><div class="dyn-token__var">--dyn-radius-lg</div></div>
+              <div class="dyn-token"><div class="dyn-token__demo"><div style="width:80px;height:64px;background:var(--dyn-surface-2);border:var(--dyn-stroke) solid var(--dyn-cyan);border-radius:var(--dyn-radius-pill)"></div></div><div class="dyn-token__name">Pill</div><div class="dyn-token__var">--dyn-radius-pill</div></div>
+              <div class="dyn-token"><div class="dyn-token__demo"><div style="width:96px;height:64px;background:var(--dyn-surface-2);border-top:var(--dyn-stroke) solid var(--dyn-cyan);clip-path:var(--dyn-clip-hud);box-shadow:var(--dyn-glow-cyan)"></div></div><div class="dyn-token__name">Bisel HUD</div><div class="dyn-token__var">--dyn-clip-hud</div></div>
+            </div>
+          </section>
+
+          <section class="dyn-block">
+            <h2 class="dyn-block__title">Espaciado</h2>
+            <div style="max-width:520px">
+              <div class="dyn-scale__row" data-token="--dyn-space-1" data-name="Space 1"><span class="dyn-scale__name">space-1</span><span class="dyn-scale__bar" style="width:var(--dyn-space-1)"></span><span class="dyn-scale__val">4px</span></div>
+              <div class="dyn-scale__row" data-token="--dyn-space-2" data-name="Space 2"><span class="dyn-scale__name">space-2</span><span class="dyn-scale__bar" style="width:var(--dyn-space-2)"></span><span class="dyn-scale__val">8px</span></div>
+              <div class="dyn-scale__row" data-token="--dyn-space-3" data-name="Space 3"><span class="dyn-scale__name">space-3</span><span class="dyn-scale__bar" style="width:var(--dyn-space-3)"></span><span class="dyn-scale__val">12px</span></div>
+              <div class="dyn-scale__row" data-token="--dyn-space-4" data-name="Space 4"><span class="dyn-scale__name">space-4</span><span class="dyn-scale__bar" style="width:var(--dyn-space-4)"></span><span class="dyn-scale__val">16px</span></div>
+              <div class="dyn-scale__row" data-token="--dyn-space-5" data-name="Space 5"><span class="dyn-scale__name">space-5</span><span class="dyn-scale__bar" style="width:var(--dyn-space-5)"></span><span class="dyn-scale__val">24px</span></div>
+              <div class="dyn-scale__row" data-token="--dyn-space-6" data-name="Space 6"><span class="dyn-scale__name">space-6</span><span class="dyn-scale__bar" style="width:var(--dyn-space-6)"></span><span class="dyn-scale__val">32px</span></div>
+              <div class="dyn-scale__row" data-token="--dyn-space-7" data-name="Space 7"><span class="dyn-scale__name">space-7</span><span class="dyn-scale__bar" style="width:var(--dyn-space-7)"></span><span class="dyn-scale__val">48px</span></div>
+              <div class="dyn-scale__row" data-token="--dyn-space-8" data-name="Space 8"><span class="dyn-scale__name">space-8</span><span class="dyn-scale__bar" style="width:var(--dyn-space-8)"></span><span class="dyn-scale__val">64px</span></div>
+            </div>
+          </section>
+
+          <section class="dyn-block">
+            <h2 class="dyn-block__title">Paddings</h2>
+            <div class="dyn-grid">
+              <div data-token="--dyn-pad-compact" data-name="Pad compact" style="display:inline-block;background:var(--dyn-surface);border:var(--dyn-stroke-hair) solid var(--dyn-border);border-radius:var(--dyn-radius-md)"><div style="padding:var(--dyn-pad-compact);background:var(--dyn-surface-2);border:var(--dyn-stroke-hair) dashed var(--dyn-cyan)"><span style="font-family:var(--dyn-font-display);font-size:var(--dyn-fs-xs);color:var(--dyn-cyan)">Compact</span><div style="font-size:var(--dyn-fs-xs);color:var(--dyn-text-muted);opacity:.7;margin-top:4px">--dyn-pad-compact</div></div></div>
+              <div data-token="--dyn-pad-snug" data-name="Pad snug" style="display:inline-block;background:var(--dyn-surface);border:var(--dyn-stroke-hair) solid var(--dyn-border);border-radius:var(--dyn-radius-md)"><div style="padding:var(--dyn-pad-snug);background:var(--dyn-surface-2);border:var(--dyn-stroke-hair) dashed var(--dyn-cyan)"><span style="font-family:var(--dyn-font-display);font-size:var(--dyn-fs-xs);color:var(--dyn-cyan)">Snug</span><div style="font-size:var(--dyn-fs-xs);color:var(--dyn-text-muted);opacity:.7;margin-top:4px">--dyn-pad-snug</div></div></div>
+              <div data-token="--dyn-pad-base" data-name="Pad base" style="display:inline-block;background:var(--dyn-surface);border:var(--dyn-stroke-hair) solid var(--dyn-border);border-radius:var(--dyn-radius-md)"><div style="padding:var(--dyn-pad-base);background:var(--dyn-surface-2);border:var(--dyn-stroke-hair) dashed var(--dyn-cyan)"><span style="font-family:var(--dyn-font-display);font-size:var(--dyn-fs-xs);color:var(--dyn-cyan)">Base</span><div style="font-size:var(--dyn-fs-xs);color:var(--dyn-text-muted);opacity:.7;margin-top:4px">--dyn-pad-base</div></div></div>
+              <div data-token="--dyn-pad-roomy" data-name="Pad roomy" style="display:inline-block;background:var(--dyn-surface);border:var(--dyn-stroke-hair) solid var(--dyn-border);border-radius:var(--dyn-radius-md)"><div style="padding:var(--dyn-pad-roomy);background:var(--dyn-surface-2);border:var(--dyn-stroke-hair) dashed var(--dyn-cyan)"><span style="font-family:var(--dyn-font-display);font-size:var(--dyn-fs-xs);color:var(--dyn-cyan)">Roomy</span><div style="font-size:var(--dyn-fs-xs);color:var(--dyn-text-muted);opacity:.7;margin-top:4px">--dyn-pad-roomy</div></div></div>
+            </div>
+          </section>
+
+          <section class="dyn-block">
+            <h2 class="dyn-block__title">Sombras y glows</h2>
+            <div class="dyn-grid">
+              <div class="dyn-token"><div class="dyn-token__demo"><div style="width:80px;height:64px;background:var(--dyn-surface-2);border-radius:var(--dyn-radius-md);box-shadow:var(--dyn-shadow-sm)"></div></div><div class="dyn-token__name">Shadow SM</div><div class="dyn-token__var">--dyn-shadow-sm</div></div>
+              <div class="dyn-token"><div class="dyn-token__demo"><div style="width:80px;height:64px;background:var(--dyn-surface-2);border-radius:var(--dyn-radius-md);box-shadow:var(--dyn-shadow-md)"></div></div><div class="dyn-token__name">Shadow MD</div><div class="dyn-token__var">--dyn-shadow-md</div></div>
+              <div class="dyn-token"><div class="dyn-token__demo"><div style="width:80px;height:64px;background:var(--dyn-surface-2);border-radius:var(--dyn-radius-md);box-shadow:var(--dyn-shadow-lg)"></div></div><div class="dyn-token__name">Shadow LG</div><div class="dyn-token__var">--dyn-shadow-lg</div></div>
+              <div class="dyn-token"><div class="dyn-token__demo"><div style="width:80px;height:64px;background:var(--dyn-surface-2);border-radius:var(--dyn-radius-md);box-shadow:var(--dyn-shadow-xl)"></div></div><div class="dyn-token__name">Shadow XL</div><div class="dyn-token__var">--dyn-shadow-xl</div></div>
+              <div class="dyn-token"><div class="dyn-token__demo"><div style="width:80px;height:64px;background:var(--dyn-surface-2);border-radius:var(--dyn-radius-md);box-shadow:var(--dyn-glow-cyan)"></div></div><div class="dyn-token__name">Glow Cyan</div><div class="dyn-token__var">--dyn-glow-cyan</div></div>
+              <div class="dyn-token"><div class="dyn-token__demo"><div style="width:80px;height:64px;background:var(--dyn-surface-2);border-radius:var(--dyn-radius-md);box-shadow:var(--dyn-glow-yellow)"></div></div><div class="dyn-token__name">Glow Yellow</div><div class="dyn-token__var">--dyn-glow-yellow</div></div>
+              <div class="dyn-token"><div class="dyn-token__demo"><div style="width:80px;height:64px;background:var(--dyn-surface-2);border-radius:var(--dyn-radius-md);box-shadow:var(--dyn-glow-red)"></div></div><div class="dyn-token__name">Glow Red</div><div class="dyn-token__var">--dyn-glow-red</div></div>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+    <script src="../assets/js/nav.js"></script>
+    <script src="../assets/js/inspector.js"></script>
+  </body>
+</html>

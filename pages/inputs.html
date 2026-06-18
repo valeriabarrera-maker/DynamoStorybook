@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Inputs & Filters · Dynamo</title>
+    <link rel="stylesheet" href="../assets/css/fonts.css" />
+    <link rel="stylesheet" href="../assets/css/tokens.css" />
+    <link rel="stylesheet" href="../assets/css/styles.css" />
+  </head>
+  <body>
+    <div class="dyn-app">
+      <aside class="dyn-sidebar" data-nav></aside>
+      <main id="contenido" class="dyn-content" tabindex="-1">
+        <div class="dyn-content__inner">
+          <header class="dyn-page-head">
+            <p class="dyn-page-head__eyebrow">Components</p>
+            <h1 class="dyn-page-head__title">Inputs &amp; Filters</h1>
+            <p class="dyn-page-head__desc">
+              Campos de formulario y controles de filtrado. Fondo hundido (shadow inset),
+              borde de acento cian y foco con glow. Cada control tiene etiqueta asociada y
+              estado de foco visible.
+            </p>
+          </header>
+
+          <section class="dyn-block">
+            <h2 class="dyn-block__title">Campos de texto</h2>
+            <div class="dyn-grid">
+              <label class="dyn-field" data-component="Input · Texto">
+                Usuario
+                <input class="dyn-field__input" placeholder="Ingresa tu propuesta..." />
+              </label>
+              <label class="dyn-field" data-component="Input · Con valor">
+                Proyecto
+                <input class="dyn-field__input" value="Dynamo" />
+              </label>
+            </div>
+          </section>
+
+          <section class="dyn-block">
+            <h2 class="dyn-block__title">Estados de validación</h2>
+            <div class="dyn-grid">
+              <label class="dyn-field">
+                Correo
+                <input class="dyn-field__input dyn-field__input--error" value="dynamo@" aria-invalid="true" aria-describedby="err1" />
+                <span class="dyn-field__hint dyn-field__hint--error" id="err1">Formato de correo no válido.</span>
+              </label>
+              <label class="dyn-field">
+                Usuario
+                <input class="dyn-field__input dyn-field__input--success" value="dynamo_2026" aria-describedby="ok1" />
+                <span class="dyn-field__hint dyn-field__hint--success" id="ok1">Disponible.</span>
+              </label>
+              <label class="dyn-field">
+                Comentario
+                <input class="dyn-field__input" placeholder="Opcional..." aria-describedby="h1" />
+                <span class="dyn-field__hint" id="h1">Máximo 280 caracteres.</span>
+              </label>
+            </div>
+          </section>
+
+          <section class="dyn-block">
+            <h2 class="dyn-block__title">Select y búsqueda</h2>
+            <div class="dyn-grid" style="align-items:flex-end">
+              <label class="dyn-field">
+                Categoría
+                <select class="dyn-select" data-component="Select">
+                  <option>Innovación</option>
+                  <option>Mejora de proceso</option>
+                  <option>Personaje</option>
+                </select>
+              </label>
+              <div class="dyn-search" data-component="Search">
+                <svg class="dyn-ico" viewBox="0 0 24 24" aria-hidden="true" style="width:18px;height:18px">
+                  <circle cx="11" cy="11" r="7" /><path d="M21 21l-4.3-4.3" />
+                </svg>
+                <input type="search" placeholder="Buscar propuesta..." aria-label="Buscar propuesta" />
+              </div>
+            </div>
+          </section>
+
+          <section class="dyn-block">
+            <h2 class="dyn-block__title">Selección</h2>
+            <div class="dyn-grid" style="gap:var(--dyn-space-5)">
+              <label class="dyn-check"><input type="checkbox" checked /> Optimiza procesos</label>
+              <label class="dyn-check"><input type="checkbox" /> Rompe el molde</label>
+              <label class="dyn-check"><input type="radio" name="r" checked /> Mejora</label>
+              <label class="dyn-check"><input type="radio" name="r" /> Innovación</label>
+              <label class="dyn-switch" data-component="Switch">
+                <input type="checkbox" checked />
+                <span class="dyn-switch__track"></span>
+                Notificaciones
+              </label>
+            </div>
+          </section>
+
+          <section class="dyn-block">
+            <h2 class="dyn-block__title">Filtros (chips)</h2>
+            <div class="dyn-grid">
+              <button class="dyn-chip" aria-pressed="true" data-component="Chip / Filtro">Todas</button>
+              <button class="dyn-chip" aria-pressed="false">Innovación</button>
+              <button class="dyn-chip" aria-pressed="false">Mejora</button>
+              <button class="dyn-chip" aria-pressed="false">Personaje</button>
+            </div>
+            <p style="color:var(--dyn-text-muted);font-size:var(--dyn-fs-xs);margin-top:var(--dyn-space-4);max-width:64ch">
+              Los chips usan <code>aria-pressed</code> para comunicar el estado activo a
+              tecnologías de asistencia (no solo el color).
+            </p>
+          </section>
+        </div>
+      </main>
+    </div>
+    <script src="../assets/js/nav.js"></script>
+    <script src="../assets/js/inspector.js"></script>
+    <script src="../assets/js/filters.js"></script>
+  </body>
+</html>

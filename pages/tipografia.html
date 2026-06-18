@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Typography · Dynamo</title>
+    <link rel="stylesheet" href="../assets/css/fonts.css" />
+    <link rel="stylesheet" href="../assets/css/tokens.css" />
+    <link rel="stylesheet" href="../assets/css/styles.css" />
+  </head>
+  <body>
+    <div class="dyn-app">
+      <aside class="dyn-sidebar" data-nav></aside>
+      <main id="contenido" class="dyn-content" tabindex="-1">
+        <div class="dyn-content__inner">
+          <header class="dyn-page-head">
+            <p class="dyn-page-head__eyebrow">Foundation</p>
+            <h1 class="dyn-page-head__title">Typography</h1>
+            <p class="dyn-page-head__desc">
+              Cuatro familias: Audiowide para títulos, Space Grotesk para cuerpo,
+              Cyberpunk Design para la marca y Gyokz como alterna. Abajo, la escala
+              tipográfica y los pesos disponibles.
+            </p>
+          </header>
+
+          <section class="dyn-block">
+            <h2 class="dyn-block__title">Familias</h2>
+            <div class="dyn-type">
+              <div class="dyn-type__head">
+                <span class="dyn-type__role">Títulos / Display</span>
+                <span class="dyn-type__desc">Audiowide · --dyn-font-display</span>
+              </div>
+              <div class="dyn-type__sample" style="font-family:var(--dyn-font-display);text-transform:uppercase;letter-spacing:0.04em">KEY VISUAL</div>
+              <div class="dyn-type__glyphs" style="font-family:var(--dyn-font-display)">ABCDEFGHIJKLMNOPQRSTUVWXYZ 0123456789</div>
+            </div>
+            <div class="dyn-type">
+              <div class="dyn-type__head">
+                <span class="dyn-type__role">Cuerpo / Subtítulos</span>
+                <span class="dyn-type__desc">Space Grotesk · --dyn-font-body</span>
+              </div>
+              <div class="dyn-type__sample" style="font-family:var(--dyn-font-body)">Sistema de Innovación y Mejora</div>
+              <div class="dyn-type__glyphs" style="font-family:var(--dyn-font-body)">ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz 0123456789</div>
+            </div>
+            <div class="dyn-type">
+              <div class="dyn-type__head">
+                <span class="dyn-type__role">Marca / Logo</span>
+                <span class="dyn-type__desc">Cyberpunk Design · --dyn-font-logo</span>
+              </div>
+              <div class="dyn-type__sample" style="font-family:var(--dyn-font-logo)">PROYECTO DYNAMO</div>
+            </div>
+            <div class="dyn-type">
+              <div class="dyn-type__head">
+                <span class="dyn-type__role">Alterna</span>
+                <span class="dyn-type__desc">Gyokz · --dyn-font-alt</span>
+              </div>
+              <div class="dyn-type__sample" style="font-family:var(--dyn-font-alt)">Innovación y mejora continua</div>
+            </div>
+          </section>
+
+          <section class="dyn-block">
+            <h2 class="dyn-block__title">Escala</h2>
+            <table class="dyn-table">
+              <thead>
+                <tr><th>Token</th><th>Tamaño</th><th>Muestra</th></tr>
+              </thead>
+              <tbody>
+                <tr data-token="--dyn-fs-xs" data-name="Font size xs"><td><code>--dyn-fs-xs</code></td><td>12px</td><td style="font-family:var(--dyn-font-body);font-size:var(--dyn-fs-xs)">Dynamo</td></tr>
+                <tr data-token="--dyn-fs-sm" data-name="Font size sm"><td><code>--dyn-fs-sm</code></td><td>14px</td><td style="font-family:var(--dyn-font-body);font-size:var(--dyn-fs-sm)">Dynamo</td></tr>
+                <tr data-token="--dyn-fs-md" data-name="Font size md"><td><code>--dyn-fs-md</code></td><td>16px</td><td style="font-family:var(--dyn-font-body);font-size:var(--dyn-fs-md)">Dynamo</td></tr>
+                <tr data-token="--dyn-fs-lg" data-name="Font size lg"><td><code>--dyn-fs-lg</code></td><td>20px</td><td style="font-family:var(--dyn-font-body);font-size:var(--dyn-fs-lg)">Dynamo</td></tr>
+                <tr data-token="--dyn-fs-xl" data-name="Font size xl"><td><code>--dyn-fs-xl</code></td><td>28px</td><td style="font-family:var(--dyn-font-display);font-size:var(--dyn-fs-xl)">Dynamo</td></tr>
+                <tr data-token="--dyn-fs-2xl" data-name="Font size 2xl"><td><code>--dyn-fs-2xl</code></td><td>40px</td><td style="font-family:var(--dyn-font-display);font-size:var(--dyn-fs-2xl)">Dynamo</td></tr>
+                <tr data-token="--dyn-fs-3xl" data-name="Font size 3xl"><td><code>--dyn-fs-3xl</code></td><td>56px</td><td style="font-family:var(--dyn-font-display);font-size:var(--dyn-fs-3xl)">Dynamo</td></tr>
+              </tbody>
+            </table>
+          </section>
+        </div>
+      </main>
+    </div>
+    <script src="../assets/js/nav.js"></script>
+    <script src="../assets/js/inspector.js"></script>
+  </body>
+</html>

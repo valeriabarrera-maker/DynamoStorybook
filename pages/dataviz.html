@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Charts & KPIs · Dynamo</title>
+    <link rel="stylesheet" href="../assets/css/fonts.css" />
+    <link rel="stylesheet" href="../assets/css/tokens.css" />
+    <link rel="stylesheet" href="../assets/css/styles.css" />
+  </head>
+  <body>
+    <div class="dyn-app">
+      <aside class="dyn-sidebar" data-nav></aside>
+      <main id="contenido" class="dyn-content" tabindex="-1">
+        <div class="dyn-content__inner">
+          <header class="dyn-page-head">
+            <p class="dyn-page-head__eyebrow">Data Visualization</p>
+            <h1 class="dyn-page-head__title">Charts &amp; KPIs</h1>
+            <p class="dyn-page-head__desc">
+              Visualización de datos con la paleta de marca (cian, amarillo, rojo) sobre
+              navy. SVG/CSS puro, sin librerías. Cada gráfico lleva
+              <code>role="img"</code> con título y descripción para lectores de pantalla.
+            </p>
+          </header>
+
+          <section class="dyn-block">
+            <h2 class="dyn-block__title">KPIs</h2>
+            <div class="dyn-grid">
+              <div class="dyn-kpi">
+                <div class="dyn-kpi__label">Propuestas</div>
+                <div class="dyn-kpi__value">128</div>
+                <div class="dyn-kpi__delta dyn-kpi__delta--up">▲ 12% vs. mes anterior</div>
+              </div>
+              <div class="dyn-kpi" style="border-top-color:var(--dyn-yellow)">
+                <div class="dyn-kpi__label">En revisión</div>
+                <div class="dyn-kpi__value">34</div>
+                <div class="dyn-kpi__delta dyn-kpi__delta--up">▲ 5%</div>
+              </div>
+              <div class="dyn-kpi" style="border-top-color:var(--dyn-red)">
+                <div class="dyn-kpi__label">Rechazadas</div>
+                <div class="dyn-kpi__value">19</div>
+                <div class="dyn-kpi__delta dyn-kpi__delta--down">▼ 3%</div>
+              </div>
+            </div>
+          </section>
+
+          <section class="dyn-block">
+            <h2 class="dyn-block__title">Barras — propuestas por mes</h2>
+            <div class="dyn-chart" style="max-width:520px">
+              <p class="dyn-chart__title">Volumen mensual</p>
+              <div class="dyn-bars" role="img" aria-label="Propuestas por mes: Ene 40, Feb 65, Mar 50, Abr 80, May 70, Jun 95">
+                <div class="dyn-bar"><div class="dyn-bar__fill" style="height:42%"></div>Ene</div>
+                <div class="dyn-bar"><div class="dyn-bar__fill" style="height:68%"></div>Feb</div>
+                <div class="dyn-bar"><div class="dyn-bar__fill" style="height:53%"></div>Mar</div>
+                <div class="dyn-bar"><div class="dyn-bar__fill" style="height:84%"></div>Abr</div>
+                <div class="dyn-bar"><div class="dyn-bar__fill" style="height:74%"></div>May</div>
+                <div class="dyn-bar"><div class="dyn-bar__fill" style="height:100%"></div>Jun</div>
+              </div>
+            </div>
+          </section>
+
+          <section class="dyn-block">
+            <h2 class="dyn-block__title">Línea — adopción</h2>
+            <div class="dyn-chart" style="max-width:520px">
+              <p class="dyn-chart__title">Tasa de adopción (%)</p>
+              <svg width="100%" height="180" viewBox="0 0 480 180" role="img"
+                aria-label="Tendencia de adopción creciente del 20% al 78% en seis meses">
+                <g stroke="var(--dyn-line)" stroke-width="1">
+                  <line x1="0" y1="40" x2="480" y2="40" /><line x1="0" y1="90" x2="480" y2="90" />
+                  <line x1="0" y1="140" x2="480" y2="140" />
+                </g>
+                <polyline fill="none" stroke="var(--dyn-cyan)" stroke-width="3" stroke-linecap="round"
+                  stroke-linejoin="round"
+                  style="filter:var(--dyn-glow-cyan-drop)"
+                  points="20,150 110,120 200,128 290,80 380,60 460,30" />
+                <g fill="var(--dyn-cyan)">
+                  <circle cx="20" cy="150" r="3" /><circle cx="110" cy="120" r="3" />
+                  <circle cx="200" cy="128" r="3" /><circle cx="290" cy="80" r="3" />
+                  <circle cx="380" cy="60" r="3" /><circle cx="460" cy="30" r="3" />
+                </g>
+              </svg>
+            </div>
+          </section>
+
+          <section class="dyn-block">
+            <h2 class="dyn-block__title">Dona — distribución</h2>
+            <div class="dyn-chart" style="max-width:520px">
+              <p class="dyn-chart__title">Propuestas por categoría</p>
+              <div style="display:flex;align-items:center;gap:var(--dyn-space-7)">
+                <svg width="160" height="160" viewBox="0 0 42 42" role="img"
+                  aria-label="Distribución: Innovación 50%, Mejora 33%, Personaje 17%">
+                  <circle cx="21" cy="21" r="15.9" fill="none" stroke="var(--dyn-surface-2)" stroke-width="6" />
+                  <circle cx="21" cy="21" r="15.9" fill="none" stroke="var(--dyn-cyan)" stroke-width="6"
+                    stroke-dasharray="50 50" stroke-dashoffset="25" />
+                  <circle cx="21" cy="21" r="15.9" fill="none" stroke="var(--dyn-yellow)" stroke-width="6"
+                    stroke-dasharray="33 67" stroke-dashoffset="75" />
+                  <circle cx="21" cy="21" r="15.9" fill="none" stroke="var(--dyn-red)" stroke-width="6"
+                    stroke-dasharray="17 83" stroke-dashoffset="42" />
+                </svg>
+                <div class="dyn-legend" style="flex-direction:column;gap:var(--dyn-space-2)">
+                  <span><i style="background:var(--dyn-cyan)"></i> Innovación · 50%</span>
+                  <span><i style="background:var(--dyn-yellow)"></i> Mejora · 33%</span>
+                  <span><i style="background:var(--dyn-red)"></i> Personaje · 17%</span>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+    <script src="../assets/js/nav.js"></script>
+  </body>
+</html>

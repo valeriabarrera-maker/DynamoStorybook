@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Feedback · Dynamo</title>
+    <link rel="stylesheet" href="../assets/css/fonts.css" />
+    <link rel="stylesheet" href="../assets/css/tokens.css" />
+    <link rel="stylesheet" href="../assets/css/styles.css" />
+  </head>
+  <body>
+    <div class="dyn-app">
+      <aside class="dyn-sidebar" data-nav></aside>
+      <main id="contenido" class="dyn-content" tabindex="-1">
+        <div class="dyn-content__inner">
+          <header class="dyn-page-head">
+            <p class="dyn-page-head__eyebrow">Components</p>
+            <h1 class="dyn-page-head__title">Feedback</h1>
+            <p class="dyn-page-head__desc">
+              Mensajes de sistema y ayudas contextuales. Las alertas usan
+              <code>role="alert"</code> / <code>role="status"</code> y comunican el tipo con
+              icono + color + texto. Los tooltips se abren con hover y con foco de teclado.
+            </p>
+          </header>
+
+          <section class="dyn-block">
+            <h2 class="dyn-block__title">Alerts</h2>
+
+            <div class="dyn-alert" role="status" data-component="Alert · Información">
+              <svg class="dyn-alert__icon dyn-ico" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="9" /><path d="M12 11v5" /><circle cx="12" cy="8" r="0.6" />
+              </svg>
+              <div>
+                <p class="dyn-alert__title">Información</p>
+                <p class="dyn-alert__body">El tablero de propuestas se actualiza cada 24 horas.</p>
+              </div>
+            </div>
+
+            <div class="dyn-alert" role="status" data-component="Alert · Éxito">
+              <svg class="dyn-alert__icon dyn-ico" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 12l5 6L20 5" />
+              </svg>
+              <div>
+                <p class="dyn-alert__title">Éxito</p>
+                <p class="dyn-alert__body">Tu propuesta fue enviada al sistema de innovación.</p>
+              </div>
+            </div>
+
+            <div class="dyn-alert dyn-alert--warning" role="status" data-component="Alert · Advertencia">
+              <svg class="dyn-alert__icon dyn-ico" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 3l10 17H2z" /><path d="M12 10v5" /><circle cx="12" cy="17.5" r="0.6" />
+              </svg>
+              <div>
+                <p class="dyn-alert__title">Advertencia</p>
+                <p class="dyn-alert__body">Te quedan 3 días para completar tu postulación.</p>
+              </div>
+            </div>
+
+            <div class="dyn-alert dyn-alert--error" role="alert" data-component="Alert · Error">
+              <svg class="dyn-alert__icon dyn-ico" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="9" /><path d="M15 9l-6 6M9 9l6 6" />
+              </svg>
+              <div>
+                <p class="dyn-alert__title">Error</p>
+                <p class="dyn-alert__body">No se pudo guardar la propuesta. Intenta de nuevo.</p>
+              </div>
+            </div>
+          </section>
+
+          <section class="dyn-block">
+            <h2 class="dyn-block__title">Tooltip</h2>
+            <div class="dyn-grid" style="align-items:center">
+              <span class="dyn-tooltip" data-component="Tooltip">
+                <button class="dyn-btn dyn-btn--ghost" aria-describedby="tt1">Pasa el cursor</button>
+                <span class="dyn-tooltip__bubble" role="tooltip" id="tt1">Innovación real</span>
+              </span>
+              <span class="dyn-tooltip" data-component="Tooltip">
+                <button class="dyn-btn dyn-btn--primary" aria-describedby="tt2">O enfoca con Tab</button>
+                <span class="dyn-tooltip__bubble" role="tooltip" id="tt2">Mejoramiento continuo</span>
+              </span>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+    <script src="../assets/js/nav.js"></script>
+    <script src="../assets/js/inspector.js"></script>
+  </body>
+</html>
