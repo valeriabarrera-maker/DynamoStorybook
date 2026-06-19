@@ -20,23 +20,25 @@
               Visualización de datos con la paleta de marca (cian, amarillo, rojo) sobre
               navy. SVG/CSS puro, sin librerías. Cada gráfico lleva
               <code>role="img"</code> con título y descripción para lectores de pantalla.
+              Pasa el cursor por cualquier gráfico y pulsa el botón
+              <span aria-hidden="true">◉</span> para ver su código (HTML · CSS · React).
             </p>
           </header>
 
           <section class="dyn-block">
             <h2 class="dyn-block__title">KPIs</h2>
             <div class="dyn-grid">
-              <div class="dyn-kpi">
+              <div class="dyn-kpi" data-component="KPI">
                 <div class="dyn-kpi__label">Propuestas</div>
                 <div class="dyn-kpi__value">128</div>
                 <div class="dyn-kpi__delta dyn-kpi__delta--up">▲ 12% vs. mes anterior</div>
               </div>
-              <div class="dyn-kpi" style="border-top-color:var(--dyn-yellow)">
+              <div class="dyn-kpi" style="border-top-color:var(--dyn-yellow)" data-component="KPI">
                 <div class="dyn-kpi__label">En revisión</div>
                 <div class="dyn-kpi__value">34</div>
                 <div class="dyn-kpi__delta dyn-kpi__delta--up">▲ 5%</div>
               </div>
-              <div class="dyn-kpi" style="border-top-color:var(--dyn-red)">
+              <div class="dyn-kpi" style="border-top-color:var(--dyn-red)" data-component="KPI">
                 <div class="dyn-kpi__label">Rechazadas</div>
                 <div class="dyn-kpi__value">19</div>
                 <div class="dyn-kpi__delta dyn-kpi__delta--down">▼ 3%</div>
@@ -46,7 +48,7 @@
 
           <section class="dyn-block">
             <h2 class="dyn-block__title">Barras — propuestas por mes</h2>
-            <div class="dyn-chart" style="max-width:520px">
+            <div class="dyn-chart" style="max-width:520px" data-component="Bar chart">
               <p class="dyn-chart__title">Volumen mensual</p>
               <div class="dyn-bars" role="img" aria-label="Propuestas por mes: Ene 40, Feb 65, Mar 50, Abr 80, May 70, Jun 95">
                 <div class="dyn-bar"><div class="dyn-bar__fill" style="height:42%"></div>Ene</div>
@@ -61,7 +63,7 @@
 
           <section class="dyn-block">
             <h2 class="dyn-block__title">Línea — adopción</h2>
-            <div class="dyn-chart" style="max-width:520px">
+            <div class="dyn-chart" style="max-width:520px" data-component="Line chart">
               <p class="dyn-chart__title">Tasa de adopción (%)</p>
               <svg width="100%" height="180" viewBox="0 0 480 180" role="img"
                 aria-label="Tendencia de adopción creciente del 20% al 78% en seis meses">
@@ -83,8 +85,67 @@
           </section>
 
           <section class="dyn-block">
+            <h2 class="dyn-block__title">Área — adopción acumulada</h2>
+            <div class="dyn-chart" style="max-width:520px" data-component="Area chart">
+              <p class="dyn-chart__title">Usuarios activos acumulados</p>
+              <svg width="100%" height="180" viewBox="0 0 480 180" role="img"
+                aria-label="Crecimiento acumulado de usuarios activos durante seis meses">
+                <defs>
+                  <linearGradient id="dyn-area-grad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" style="stop-color:var(--dyn-cyan);stop-opacity:0.45" />
+                    <stop offset="100%" style="stop-color:var(--dyn-cyan);stop-opacity:0" />
+                  </linearGradient>
+                </defs>
+                <g stroke="var(--dyn-line)" stroke-width="1">
+                  <line x1="0" y1="40" x2="480" y2="40" /><line x1="0" y1="90" x2="480" y2="90" />
+                  <line x1="0" y1="140" x2="480" y2="140" />
+                </g>
+                <path fill="url(#dyn-area-grad)"
+                  d="M20,150 L110,130 L200,95 L290,100 L380,55 L460,35 L460,180 L20,180 Z" />
+                <polyline fill="none" stroke="var(--dyn-cyan)" stroke-width="3" stroke-linecap="round"
+                  stroke-linejoin="round" style="filter:var(--dyn-glow-cyan-drop)"
+                  points="20,150 110,130 200,95 290,100 380,55 460,35" />
+              </svg>
+            </div>
+          </section>
+
+          <section class="dyn-block">
+            <h2 class="dyn-block__title">Barras horizontales — ranking por área</h2>
+            <div class="dyn-chart" style="max-width:520px" data-component="Horizontal bars">
+              <p class="dyn-chart__title">Propuestas por área</p>
+              <div class="dyn-hbars" role="img" aria-label="Ranking por área: Operaciones 48, TI 39, RR.HH. 31, Finanzas 22, Legal 14">
+                <div class="dyn-hbar"><span class="dyn-hbar__label">Operaciones</span><span class="dyn-hbar__track"><span class="dyn-hbar__fill" style="width:100%"></span></span><span class="dyn-hbar__value">48</span></div>
+                <div class="dyn-hbar"><span class="dyn-hbar__label">TI</span><span class="dyn-hbar__track"><span class="dyn-hbar__fill" style="width:81%"></span></span><span class="dyn-hbar__value">39</span></div>
+                <div class="dyn-hbar"><span class="dyn-hbar__label">RR.HH.</span><span class="dyn-hbar__track"><span class="dyn-hbar__fill" style="width:65%"></span></span><span class="dyn-hbar__value">31</span></div>
+                <div class="dyn-hbar"><span class="dyn-hbar__label">Finanzas</span><span class="dyn-hbar__track"><span class="dyn-hbar__fill" style="width:46%"></span></span><span class="dyn-hbar__value">22</span></div>
+                <div class="dyn-hbar"><span class="dyn-hbar__label">Legal</span><span class="dyn-hbar__track"><span class="dyn-hbar__fill" style="width:29%"></span></span><span class="dyn-hbar__value">14</span></div>
+              </div>
+            </div>
+          </section>
+
+          <section class="dyn-block">
+            <h2 class="dyn-block__title">Barras apiladas — composición mensual</h2>
+            <div class="dyn-chart" style="max-width:520px" data-component="Stacked bars">
+              <p class="dyn-chart__title">Propuestas por tipo y mes</p>
+              <div class="dyn-sbars" role="img" aria-label="Composición mensual por tipo: Innovación, Mejora y Personaje de enero a junio">
+                <div class="dyn-sbar"><span class="dyn-sbar__stack"><span class="dyn-sbar__seg" style="height:10%;background:var(--dyn-red)"></span><span class="dyn-sbar__seg" style="height:18%;background:var(--dyn-yellow)"></span><span class="dyn-sbar__seg" style="height:25%;background:var(--dyn-cyan)"></span></span>Ene</div>
+                <div class="dyn-sbar"><span class="dyn-sbar__stack"><span class="dyn-sbar__seg" style="height:12%;background:var(--dyn-red)"></span><span class="dyn-sbar__seg" style="height:22%;background:var(--dyn-yellow)"></span><span class="dyn-sbar__seg" style="height:35%;background:var(--dyn-cyan)"></span></span>Feb</div>
+                <div class="dyn-sbar"><span class="dyn-sbar__stack"><span class="dyn-sbar__seg" style="height:8%;background:var(--dyn-red)"></span><span class="dyn-sbar__seg" style="height:20%;background:var(--dyn-yellow)"></span><span class="dyn-sbar__seg" style="height:28%;background:var(--dyn-cyan)"></span></span>Mar</div>
+                <div class="dyn-sbar"><span class="dyn-sbar__stack"><span class="dyn-sbar__seg" style="height:14%;background:var(--dyn-red)"></span><span class="dyn-sbar__seg" style="height:25%;background:var(--dyn-yellow)"></span><span class="dyn-sbar__seg" style="height:45%;background:var(--dyn-cyan)"></span></span>Abr</div>
+                <div class="dyn-sbar"><span class="dyn-sbar__stack"><span class="dyn-sbar__seg" style="height:12%;background:var(--dyn-red)"></span><span class="dyn-sbar__seg" style="height:20%;background:var(--dyn-yellow)"></span><span class="dyn-sbar__seg" style="height:40%;background:var(--dyn-cyan)"></span></span>May</div>
+                <div class="dyn-sbar"><span class="dyn-sbar__stack"><span class="dyn-sbar__seg" style="height:15%;background:var(--dyn-red)"></span><span class="dyn-sbar__seg" style="height:28%;background:var(--dyn-yellow)"></span><span class="dyn-sbar__seg" style="height:55%;background:var(--dyn-cyan)"></span></span>Jun</div>
+              </div>
+              <div class="dyn-legend">
+                <span><i style="background:var(--dyn-cyan)"></i> Innovación</span>
+                <span><i style="background:var(--dyn-yellow)"></i> Mejora</span>
+                <span><i style="background:var(--dyn-red)"></i> Personaje</span>
+              </div>
+            </div>
+          </section>
+
+          <section class="dyn-block">
             <h2 class="dyn-block__title">Dona — distribución</h2>
-            <div class="dyn-chart" style="max-width:520px">
+            <div class="dyn-chart" style="max-width:520px" data-component="Donut chart">
               <p class="dyn-chart__title">Propuestas por categoría</p>
               <div style="display:flex;align-items:center;gap:var(--dyn-space-7)">
                 <svg width="160" height="160" viewBox="0 0 42 42" role="img"
@@ -105,9 +166,83 @@
               </div>
             </div>
           </section>
+
+          <section class="dyn-block">
+            <h2 class="dyn-block__title">Medidor — índice de satisfacción</h2>
+            <div class="dyn-chart" style="max-width:520px" data-component="Gauge">
+              <p class="dyn-chart__title">Satisfacción del equipo</p>
+              <svg width="220" height="132" viewBox="0 0 220 132" role="img" aria-label="Índice de satisfacción 72 por ciento">
+                <path d="M20 116 A 90 90 0 0 1 200 116" fill="none" stroke="var(--dyn-surface-2)"
+                  stroke-width="14" stroke-linecap="round" />
+                <path d="M20 116 A 90 90 0 0 1 200 116" fill="none" stroke="var(--dyn-cyan)"
+                  stroke-width="14" stroke-linecap="round" style="filter:var(--dyn-glow-cyan-drop)"
+                  stroke-dasharray="283" stroke-dashoffset="79" />
+                <text x="110" y="100" text-anchor="middle"
+                  style="fill:var(--dyn-text);font-family:var(--dyn-font-display);font-size:32px">72%</text>
+                <text x="110" y="122" text-anchor="middle"
+                  style="fill:var(--dyn-text-muted);font-size:11px">Satisfacción</text>
+              </svg>
+            </div>
+          </section>
+
+          <section class="dyn-block">
+            <h2 class="dyn-block__title">Mapa de calor — actividad por día</h2>
+            <div class="dyn-chart" style="max-width:520px" data-component="Heatmap">
+              <p class="dyn-chart__title">Actividad (4 semanas)</p>
+              <div class="dyn-heatmap" role="img" aria-label="Mapa de calor de actividad diaria durante cuatro semanas, intensidad variable">
+                <span class="dyn-heat" data-level="1"></span><span class="dyn-heat" data-level="0"></span><span class="dyn-heat" data-level="2"></span><span class="dyn-heat" data-level="1"></span><span class="dyn-heat" data-level="3"></span><span class="dyn-heat" data-level="2"></span><span class="dyn-heat" data-level="0"></span>
+                <span class="dyn-heat" data-level="2"></span><span class="dyn-heat" data-level="1"></span><span class="dyn-heat" data-level="3"></span><span class="dyn-heat" data-level="4"></span><span class="dyn-heat" data-level="2"></span><span class="dyn-heat" data-level="1"></span><span class="dyn-heat" data-level="0"></span>
+                <span class="dyn-heat" data-level="0"></span><span class="dyn-heat" data-level="2"></span><span class="dyn-heat" data-level="3"></span><span class="dyn-heat" data-level="2"></span><span class="dyn-heat" data-level="4"></span><span class="dyn-heat" data-level="3"></span><span class="dyn-heat" data-level="1"></span>
+                <span class="dyn-heat" data-level="1"></span><span class="dyn-heat" data-level="3"></span><span class="dyn-heat" data-level="2"></span><span class="dyn-heat" data-level="4"></span><span class="dyn-heat" data-level="3"></span><span class="dyn-heat" data-level="2"></span><span class="dyn-heat" data-level="1"></span>
+              </div>
+              <div class="dyn-legend" style="align-items:center">
+                <span>Menos</span>
+                <span><i class="dyn-heat" data-level="1" style="width:14px;height:14px"></i></span>
+                <span><i class="dyn-heat" data-level="2" style="width:14px;height:14px"></i></span>
+                <span><i class="dyn-heat" data-level="3" style="width:14px;height:14px"></i></span>
+                <span><i class="dyn-heat" data-level="4" style="width:14px;height:14px"></i></span>
+                <span>Más</span>
+              </div>
+            </div>
+          </section>
+
+          <section class="dyn-block">
+            <h2 class="dyn-block__title">Sparklines — tendencias rápidas</h2>
+            <div class="dyn-grid">
+              <div class="dyn-kpi" data-component="Sparkline">
+                <div class="dyn-kpi__label">Engagement</div>
+                <div class="dyn-kpi__value" style="font-size:var(--dyn-fs-xl)">+18%</div>
+                <svg class="dyn-spark" width="100%" height="36" viewBox="0 0 120 36" preserveAspectRatio="none"
+                  role="img" aria-label="Tendencia de engagement al alza">
+                  <polyline fill="none" stroke="var(--dyn-cyan)" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round" style="filter:var(--dyn-glow-cyan-drop)"
+                    points="0,28 20,24 40,26 60,16 80,18 100,8 120,4" />
+                </svg>
+              </div>
+              <div class="dyn-kpi" style="border-top-color:var(--dyn-yellow)" data-component="Sparkline">
+                <div class="dyn-kpi__label">Tiempo de ciclo</div>
+                <div class="dyn-kpi__value" style="font-size:var(--dyn-fs-xl)">−6%</div>
+                <svg class="dyn-spark" width="100%" height="36" viewBox="0 0 120 36" preserveAspectRatio="none"
+                  role="img" aria-label="Tendencia de tiempo de ciclo a la baja">
+                  <polyline fill="none" stroke="var(--dyn-yellow)" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round" points="0,10 20,14 40,12 60,18 80,16 100,22 120,26" />
+                </svg>
+              </div>
+              <div class="dyn-kpi" style="border-top-color:var(--dyn-red)" data-component="Sparkline">
+                <div class="dyn-kpi__label">Incidencias</div>
+                <div class="dyn-kpi__value" style="font-size:var(--dyn-fs-xl)">+3</div>
+                <svg class="dyn-spark" width="100%" height="36" viewBox="0 0 120 36" preserveAspectRatio="none"
+                  role="img" aria-label="Tendencia de incidencias irregular">
+                  <polyline fill="none" stroke="var(--dyn-red)" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round" points="0,20 20,12 40,24 60,14 80,26 100,18 120,22" />
+                </svg>
+              </div>
+            </div>
+          </section>
         </div>
       </main>
     </div>
     <script src="../assets/js/nav.js"></script>
+    <script src="../assets/js/inspector.js"></script>
   </body>
 </html>

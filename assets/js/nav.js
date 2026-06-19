@@ -25,6 +25,7 @@ const MENU = [
       { label: "Progress", href: "pages/progress.html" },
       { label: "Feedback", href: "pages/feedback.html" },
       { label: "Cards", href: "pages/paneles.html" },
+      { label: "Vectors", href: "pages/vectors.html" },
     ],
   },
   {

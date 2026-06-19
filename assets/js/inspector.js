@@ -647,7 +647,7 @@
 
     elPreview.innerHTML = "";
     const holder = document.createElement("div");
-    holder.style.cssText = "display:flex;align-items:center;justify-content:center;width:100%";
+    holder.style.cssText = "display:flex;align-items:center;justify-content:safe center;width:100%";
     holder.appendChild(clone);
     elPreview.appendChild(holder);
 
